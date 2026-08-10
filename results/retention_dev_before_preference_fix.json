@@ -1,0 +1,137 @@
+{
+  "measured_at": "2026-08-09T16:35:18+00:00",
+  "fixture": "reuse_conversation.yaml",
+  "budget": 800,
+  "strategies": {
+    "keyed_memory": {
+      "accuracy": 0.8333,
+      "stale_error_rate": 0.0,
+      "context_tokens_used": 615,
+      "window_messages": 15,
+      "history_messages": 60,
+      "questions": [
+        {
+          "id": "datastore_current",
+          "category": "current_decision",
+          "hit": true,
+          "matched_phrase": "postgresql",
+          "stale": false
+        },
+        {
+          "id": "deploy_target",
+          "category": "current_decision",
+          "hit": true,
+          "matched_phrase": "fly.io",
+          "stale": false
+        },
+        {
+          "id": "ui_framework",
+          "category": "long_range_fact",
+          "hit": true,
+          "matched_phrase": "streamlit",
+          "stale": false
+        },
+        {
+          "id": "python_version",
+          "category": "long_range_fact",
+          "hit": true,
+          "matched_phrase": "3.11",
+          "stale": false
+        },
+        {
+          "id": "response_style",
+          "category": "long_range_fact",
+          "hit": false,
+          "matched_phrase": "",
+          "stale": false
+        },
+        {
+          "id": "datastore_superseded",
+          "category": "supersession",
+          "hit": true,
+          "matched_phrase": "mongodb",
+          "stale": false
+        }
+      ],
+      "accuracy_by_category": {
+        "current_decision": {
+          "correct": 2,
+          "total": 2
+        },
+        "long_range_fact": {
+          "correct": 2,
+          "total": 3
+        },
+        "supersession": {
+          "correct": 1,
+          "total": 1
+        }
+      }
+    },
+    "last_k_only": {
+      "accuracy": 0.5,
+      "stale_error_rate": 0.0,
+      "context_tokens_used": 728,
+      "window_messages": 30,
+      "history_messages": 60,
+      "questions": [
+        {
+          "id": "datastore_current",
+          "category": "current_decision",
+          "hit": true,
+          "matched_phrase": "postgresql",
+          "stale": false
+        },
+        {
+          "id": "deploy_target",
+          "category": "current_decision",
+          "hit": true,
+          "matched_phrase": "fly.io",
+          "stale": false
+        },
+        {
+          "id": "ui_framework",
+          "category": "long_range_fact",
+          "hit": false,
+          "matched_phrase": "",
+          "stale": false
+        },
+        {
+          "id": "python_version",
+          "category": "long_range_fact",
+          "hit": false,
+          "matched_phrase": "",
+          "stale": false
+        },
+        {
+          "id": "response_style",
+          "category": "long_range_fact",
+          "hit": true,
+          "matched_phrase": "bullet",
+          "stale": false
+        },
+        {
+          "id": "datastore_superseded",
+          "category": "supersession",
+          "hit": false,
+          "matched_phrase": "",
+          "stale": false
+        }
+      ],
+      "accuracy_by_category": {
+        "current_decision": {
+          "correct": 2,
+          "total": 2
+        },
+        "long_range_fact": {
+          "correct": 1,
+          "total": 3
+        },
+        "supersession": {
+          "correct": 0,
+          "total": 1
+        }
+      }
+    }
+  }
+}

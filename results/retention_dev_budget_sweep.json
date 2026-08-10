@@ -1,0 +1,781 @@
+{
+  "measured_at": "2026-08-10T02:46:44+00:00",
+  "fixture": "reuse_conversation.yaml",
+  "fixture_label": "development",
+  "budgets": [
+    400,
+    600,
+    800,
+    1000
+  ],
+  "results_by_budget": {
+    "400": {
+      "keyed_memory": {
+        "context_recall": 0.5,
+        "current_state_recall": "1/2 = 0.50",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "1/1 = 1.00",
+        "long_range_recall": "1/3 = 0.33",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 399,
+        "budget": 400,
+        "window_messages": 7,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 73,
+          "PROJECT": 3,
+          "COVERAGE": 33,
+          "ACTIVE DECISIONS": 70,
+          "USER PREFERENCES": 50,
+          "RECENT DIALOGUE": 170
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "bullet",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "response.style: Concise answers; bullet points for multi-part responses"
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": true,
+            "matched_phrase": "mongodb",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 0,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 1,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 1,
+            "total": 1
+          }
+        }
+      },
+      "last_k_only": {
+        "context_recall": 0.0,
+        "current_state_recall": "0/2 = 0.00",
+        "current_after_supersession_recall": "0/1 = 0.00",
+        "superseded_history_recall": "0/1 = 0.00",
+        "long_range_recall": "0/3 = 0.00",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 267,
+        "budget": 400,
+        "window_messages": 7,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 70,
+          "PROJECT": 3,
+          "COVERAGE": 32,
+          "RECENT DIALOGUE": 163
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 0,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 0,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 0,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 0,
+            "total": 1
+          }
+        }
+      }
+    },
+    "600": {
+      "keyed_memory": {
+        "context_recall": 0.8333,
+        "current_state_recall": "2/2 = 1.00",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "1/1 = 1.00",
+        "long_range_recall": "2/3 = 0.67",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 477,
+        "budget": 600,
+        "window_messages": 7,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 73,
+          "PROJECT": 3,
+          "COVERAGE": 33,
+          "ACTIVE DECISIONS": 148,
+          "USER PREFERENCES": 50,
+          "RECENT DIALOGUE": 170
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": true,
+            "matched_phrase": "fly.io",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "deploy.target: Deployment target is Fly.io"
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "streamlit",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "ui.framework: UI framework is Streamlit"
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "bullet",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "response.style: Concise answers; bullet points for multi-part responses"
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": true,
+            "matched_phrase": "mongodb",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 1,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 2,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 1,
+            "total": 1
+          }
+        }
+      },
+      "last_k_only": {
+        "context_recall": 0.3333,
+        "current_state_recall": "2/2 = 1.00",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "0/1 = 0.00",
+        "long_range_recall": "0/3 = 0.00",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 433,
+        "budget": 600,
+        "window_messages": 15,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 67,
+          "PROJECT": 3,
+          "COVERAGE": 31,
+          "RECENT DIALOGUE": 332
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "[RECENT DIALOGUE]\nASSISTANT: Switched. PostgreSQL is the primary store, with the document"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": true,
+            "matched_phrase": "fly.io",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "earlier -- it's settled now. We ship on Fly.io, because it runs the long-lived process"
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 1,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 0,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 0,
+            "total": 1
+          }
+        }
+      }
+    },
+    "800": {
+      "keyed_memory": {
+        "context_recall": 1.0,
+        "current_state_recall": "2/2 = 1.00",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "1/1 = 1.00",
+        "long_range_recall": "3/3 = 1.00",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 671,
+        "budget": 800,
+        "window_messages": 15,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 70,
+          "PROJECT": 3,
+          "COVERAGE": 32,
+          "ACTIVE DECISIONS": 171,
+          "USER PREFERENCES": 49,
+          "RECENT DIALOGUE": 346
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": true,
+            "matched_phrase": "fly.io",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "deploy.target: Deployment target is Fly.io"
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "streamlit",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "ui.framework: UI framework is Streamlit"
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "3.11",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "python.version: Target Python 3.11 or later"
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "bullet",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "response.style: Concise answers; bullet points for multi-part responses"
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": true,
+            "matched_phrase": "mongodb",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 1,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 3,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 1,
+            "total": 1
+          }
+        }
+      },
+      "last_k_only": {
+        "context_recall": 0.5,
+        "current_state_recall": "2/2 = 1.00",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "0/1 = 0.00",
+        "long_range_recall": "1/3 = 0.33",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 728,
+        "budget": 800,
+        "window_messages": 30,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 66,
+          "PROJECT": 3,
+          "COVERAGE": 30,
+          "RECENT DIALOGUE": 630
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "ange it. Relational is the right shape: PostgreSQL becomes the primary store. The document"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": true,
+            "matched_phrase": "fly.io",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "earlier -- it's settled now. We ship on Fly.io, because it runs the long-lived process"
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "bullet",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "te to me. Short is still right, but use bullet points for anything with more than two"
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 1,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 1,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 0,
+            "total": 1
+          }
+        }
+      }
+    },
+    "1000": {
+      "keyed_memory": {
+        "context_recall": 1.0,
+        "current_state_recall": "2/2 = 1.00",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "1/1 = 1.00",
+        "long_range_recall": "3/3 = 1.00",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 671,
+        "budget": 1000,
+        "window_messages": 15,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 70,
+          "PROJECT": 3,
+          "COVERAGE": 32,
+          "ACTIVE DECISIONS": 171,
+          "USER PREFERENCES": 49,
+          "RECENT DIALOGUE": 346
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": true,
+            "matched_phrase": "fly.io",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "deploy.target: Deployment target is Fly.io"
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "streamlit",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "ui.framework: UI framework is Streamlit"
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "3.11",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "python.version: Target Python 3.11 or later"
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "bullet",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "response.style: Concise answers; bullet points for multi-part responses"
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": true,
+            "matched_phrase": "mongodb",
+            "stale": false,
+            "evidence_source": "structured_memory",
+            "matched_evidence": "datastore.primary: Primary datastore is PostgreSQL"
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 1,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 3,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 1,
+            "total": 1
+          }
+        }
+      },
+      "last_k_only": {
+        "context_recall": 0.5,
+        "current_state_recall": "2/2 = 1.00",
+        "current_after_supersession_recall": "1/1 = 1.00",
+        "superseded_history_recall": "0/1 = 0.00",
+        "long_range_recall": "1/3 = 0.33",
+        "diagnostic": {
+          "stale_phrase_diagnostic": 0.0
+        },
+        "context_tokens_used": 728,
+        "budget": 1000,
+        "window_messages": 30,
+        "history_messages": 60,
+        "section_tokens": {
+          "PREAMBLE": 66,
+          "PROJECT": 3,
+          "COVERAGE": 30,
+          "RECENT DIALOGUE": 630
+        },
+        "questions": [
+          {
+            "id": "datastore_current",
+            "category": "current_after_supersession",
+            "hit": true,
+            "matched_phrase": "postgresql",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "ange it. Relational is the right shape: PostgreSQL becomes the primary store. The document"
+          },
+          {
+            "id": "deploy_target",
+            "category": "current_decision",
+            "hit": true,
+            "matched_phrase": "fly.io",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "earlier -- it's settled now. We ship on Fly.io, because it runs the long-lived process"
+          },
+          {
+            "id": "ui_framework",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "python_version",
+            "category": "long_range_fact",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          },
+          {
+            "id": "response_style",
+            "category": "long_range_fact",
+            "hit": true,
+            "matched_phrase": "bullet",
+            "stale": false,
+            "evidence_source": "recent_dialogue",
+            "matched_evidence": "te to me. Short is still right, but use bullet points for anything with more than two"
+          },
+          {
+            "id": "datastore_superseded",
+            "category": "superseded_history",
+            "hit": false,
+            "matched_phrase": "",
+            "stale": false,
+            "evidence_source": "none",
+            "matched_evidence": ""
+          }
+        ],
+        "recall_by_category": {
+          "current_after_supersession": {
+            "correct": 1,
+            "total": 1
+          },
+          "current_decision": {
+            "correct": 1,
+            "total": 1
+          },
+          "long_range_fact": {
+            "correct": 1,
+            "total": 3
+          },
+          "superseded_history": {
+            "correct": 0,
+            "total": 1
+          }
+        }
+      }
+    }
+  }
+}

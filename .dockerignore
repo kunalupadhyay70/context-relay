@@ -1,0 +1,38 @@
+# Virtual environment — never copy into the image
+.venv/
+venv/
+
+# Secrets — must never be in the image
+.env
+
+# Python bytecode — use ** to match at any depth
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Build artifacts
+*.egg-info/
+
+# Test infrastructure — not needed at runtime
+tests/
+.pytest_cache/
+
+# Dev/benchmark scripts — not needed at runtime
+scripts/
+eval/
+experiments/
+results/
+docs/
+
+# Local database — public mode uses :memory:, no file needed
+*.db
+*.db-journal
+
+# Version control and editor config
+.git/
+.github/
+.claude/
+
+# Documentation
+README.md

@@ -1,0 +1,144 @@
+{
+  "extract_window": 14,
+  "final_active": [
+    {
+      "body": "Chosen because it runs the long-lived Streamlit process without needing a container rewrite.",
+      "importance": 4,
+      "key": "deploy.target",
+      "rejected_alternatives": "Serverless functions - Streamlit requires a long-running process.",
+      "title": "Deployment target is Fly.io",
+      "type": "DECISION"
+    },
+    {
+      "body": "Chosen for in-process execution, avoiding the need for a separate API layer.",
+      "importance": 4,
+      "key": "ui.framework",
+      "rejected_alternatives": "Separate API layer with frontend - unnecessary complexity for current scope.",
+      "title": "UI framework is Streamlit",
+      "type": "DECISION"
+    },
+    {
+      "body": "Task to write the README before mid-September.",
+      "importance": 3,
+      "key": "docs.readme",
+      "rejected_alternatives": "",
+      "title": "Write project README",
+      "type": "TASK"
+    }
+  ],
+  "final_keys": [
+    {
+      "count": 1,
+      "key": "deploy.target",
+      "status": "ACTIVE"
+    },
+    {
+      "count": 1,
+      "key": "deploy.target",
+      "status": "RESOLVED"
+    },
+    {
+      "count": 1,
+      "key": "docs.readme",
+      "status": "ACTIVE"
+    },
+    {
+      "count": 1,
+      "key": "ui.framework",
+      "status": "ACTIVE"
+    }
+  ],
+  "fixture_id": "c_question_then_resolution",
+  "model": "gemini-3.5-flash-lite",
+  "passes": [
+    {
+      "active_before": [],
+      "after_message": 4,
+      "applied": {
+        "inserted": 2,
+        "resolved": 0,
+        "superseded": 0,
+        "unchanged": 0
+      },
+      "items": [
+        {
+          "body": "No hosting or deployment environment has been selected yet.",
+          "importance": 3,
+          "key": "deploy.target",
+          "rejected_alternatives": "",
+          "title": "Deployment target is undecided",
+          "type": "OPEN_QUESTION"
+        },
+        {
+          "body": "Chosen for in-process execution, avoiding the need for a separate API layer.",
+          "importance": 4,
+          "key": "ui.framework",
+          "rejected_alternatives": "Separate API layer with frontend - unnecessary complexity for current scope.",
+          "title": "UI framework is Streamlit",
+          "type": "DECISION"
+        }
+      ],
+      "new_keys": [
+        "deploy.target",
+        "ui.framework"
+      ],
+      "raw_response": "[\n  {\n    \"type\": \"OPEN_QUESTION\",\n    \"key\": \"deploy.target\",\n    \"title\": \"Deployment target is undecided\",\n    \"body\": \"No hosting or deployment environment has been selected yet.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 3,\n    \"resolves_key\": null\n  },\n  {\n    \"type\": \"DECISION\",\n    \"key\": \"ui.framework\",\n    \"title\": \"UI framework is Streamlit\",\n    \"body\": \"Chosen for in-process execution, avoiding the need for a separate API layer.\",\n    \"rejected_alternatives\": \"Separate API layer with frontend - unnecessary complexity for current scope.\",\n    \"importance\": 4,\n    \"resolves_key\": null\n  }\n]",
+      "resolves": [],
+      "reused_keys": []
+    },
+    {
+      "active_before": [
+        {
+          "body": "Chosen for in-process execution, avoiding the need for a separate API layer.",
+          "key": "ui.framework",
+          "title": "UI framework is Streamlit",
+          "type": "DECISION"
+        },
+        {
+          "body": "No hosting or deployment environment has been selected yet.",
+          "key": "deploy.target",
+          "title": "Deployment target is undecided",
+          "type": "OPEN_QUESTION"
+        }
+      ],
+      "after_message": 12,
+      "applied": {
+        "inserted": 2,
+        "resolved": 1,
+        "superseded": 0,
+        "unchanged": 0
+      },
+      "items": [
+        {
+          "body": "Chosen because it runs the long-lived Streamlit process without needing a container rewrite.",
+          "importance": 4,
+          "key": "deploy.target",
+          "rejected_alternatives": "Serverless functions - Streamlit requires a long-running process.",
+          "title": "Deployment target is Fly.io",
+          "type": "DECISION"
+        },
+        {
+          "body": "Task to write the README before mid-September.",
+          "importance": 3,
+          "key": "docs.readme",
+          "rejected_alternatives": "",
+          "title": "Write project README",
+          "type": "TASK"
+        }
+      ],
+      "new_keys": [
+        "docs.readme"
+      ],
+      "raw_response": "[\n  {\n    \"type\": \"DECISION\",\n    \"key\": \"deploy.target\",\n    \"title\": \"Deployment target is Fly.io\",\n    \"body\": \"Chosen because it runs the long-lived Streamlit process without needing a container rewrite.\",\n    \"rejected_alternatives\": \"Serverless functions - Streamlit requires a long-running process.\",\n    \"importance\": 4,\n    \"resolves_key\": \"deploy.target\"\n  },\n  {\n    \"type\": \"TASK\",\n    \"key\": \"docs.readme\",\n    \"title\": \"Write project README\",\n    \"body\": \"Task to write the README before mid-September.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 3,\n    \"resolves_key\": null\n  }\n]",
+      "resolves": [
+        "deploy.target"
+      ],
+      "reused_keys": [
+        "deploy.target"
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "recorded_at": "2026-08-08T09:53:24+00:00",
+  "title": "An open question is raised, then answered by a later decision"
+}

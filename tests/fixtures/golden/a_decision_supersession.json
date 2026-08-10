@@ -1,0 +1,165 @@
+{
+  "extract_window": 14,
+  "final_active": [
+    {
+      "body": "Chosen for relational queries involving projects, conversations, and messages since document-shaped data caused join friction.",
+      "importance": 5,
+      "key": "datastore.primary",
+      "rejected_alternatives": "MongoDB - abandoned due to schema churn during prototyping and awkward join requirements.",
+      "title": "Primary datastore is PostgreSQL",
+      "type": "DECISION"
+    },
+    {
+      "body": "Will write SQL or direct driver calls instead of using an ORM layer.",
+      "importance": 4,
+      "key": "data.orm",
+      "rejected_alternatives": "",
+      "title": "No ORM will be used",
+      "type": "DECISION"
+    },
+    {
+      "body": "Starting with storage-layer round-trip tests, followed by a thin layer over query helpers.",
+      "importance": 2,
+      "key": "test.strategy.storage",
+      "rejected_alternatives": "",
+      "title": "How to structure the test suite for the storage layer",
+      "type": "OPEN_QUESTION"
+    }
+  ],
+  "final_keys": [
+    {
+      "count": 1,
+      "key": "data.orm",
+      "status": "ACTIVE"
+    },
+    {
+      "count": 1,
+      "key": "datastore.primary",
+      "status": "ACTIVE"
+    },
+    {
+      "count": 1,
+      "key": "datastore.primary",
+      "status": "SUPERSEDED"
+    },
+    {
+      "count": 1,
+      "key": "test.strategy.storage",
+      "status": "ACTIVE"
+    }
+  ],
+  "fixture_id": "a_decision_supersession",
+  "model": "gemini-3.5-flash-lite",
+  "passes": [
+    {
+      "active_before": [],
+      "after_message": 6,
+      "applied": {
+        "inserted": 3,
+        "resolved": 0,
+        "superseded": 0,
+        "unchanged": 0
+      },
+      "items": [
+        {
+          "body": "Chosen for schema flexibility during early development to avoid frequent migrations.",
+          "importance": 5,
+          "key": "datastore.primary",
+          "rejected_alternatives": "",
+          "title": "Primary datastore is MongoDB",
+          "type": "DECISION"
+        },
+        {
+          "body": "Will write SQL or direct driver calls instead of using an ORM layer.",
+          "importance": 4,
+          "key": "data.orm",
+          "rejected_alternatives": "",
+          "title": "No ORM will be used",
+          "type": "DECISION"
+        },
+        {
+          "body": "Starting with storage-layer round-trip tests, followed by a thin layer over query helpers.",
+          "importance": 2,
+          "key": "test.strategy.storage",
+          "rejected_alternatives": "",
+          "title": "How to structure the test suite for the storage layer",
+          "type": "OPEN_QUESTION"
+        }
+      ],
+      "new_keys": [
+        "datastore.primary",
+        "data.orm",
+        "test.strategy.storage"
+      ],
+      "raw_response": "[\n  {\n    \"type\": \"DECISION\",\n    \"key\": \"datastore.primary\",\n    \"title\": \"Primary datastore is MongoDB\",\n    \"body\": \"Chosen for schema flexibility during early development to avoid frequent migrations.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 5,\n    \"resolves_key\": null\n  },\n  {\n    \"type\": \"DECISION\",\n    \"key\": \"data.orm\",\n    \"title\": \"No ORM will be used\",\n    \"body\": \"Will write SQL or direct driver calls instead of using an ORM layer.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 4,\n    \"resolves_key\": null\n  },\n  {\n    \"type\": \"OPEN_QUESTION\",\n    \"key\": \"test.strategy.storage\",\n    \"title\": \"How to structure the test suite for the storage layer\",\n    \"body\": \"Starting with storage-layer round-trip tests, followed by a thin layer over query helpers.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 2,\n    \"resolves_key\": null\n  }\n]",
+      "resolves": [],
+      "reused_keys": []
+    },
+    {
+      "active_before": [
+        {
+          "body": "Chosen for schema flexibility during early development to avoid frequent migrations.",
+          "key": "datastore.primary",
+          "title": "Primary datastore is MongoDB",
+          "type": "DECISION"
+        },
+        {
+          "body": "Will write SQL or direct driver calls instead of using an ORM layer.",
+          "key": "data.orm",
+          "title": "No ORM will be used",
+          "type": "DECISION"
+        },
+        {
+          "body": "Starting with storage-layer round-trip tests, followed by a thin layer over query helpers.",
+          "key": "test.strategy.storage",
+          "title": "How to structure the test suite for the storage layer",
+          "type": "OPEN_QUESTION"
+        }
+      ],
+      "after_message": 12,
+      "applied": {
+        "inserted": 0,
+        "resolved": 0,
+        "superseded": 1,
+        "unchanged": 2
+      },
+      "items": [
+        {
+          "body": "Chosen for relational queries involving projects, conversations, and messages since document-shaped data caused join friction.",
+          "importance": 5,
+          "key": "datastore.primary",
+          "rejected_alternatives": "MongoDB - abandoned due to schema churn during prototyping and awkward join requirements.",
+          "title": "Primary datastore is PostgreSQL",
+          "type": "DECISION"
+        },
+        {
+          "body": "Will write SQL or direct driver calls instead of using an ORM layer.",
+          "importance": 4,
+          "key": "data.orm",
+          "rejected_alternatives": "",
+          "title": "No ORM will be used",
+          "type": "DECISION"
+        },
+        {
+          "body": "Starting with storage-layer round-trip tests, followed by a thin layer over query helpers.",
+          "importance": 3,
+          "key": "test.strategy.storage",
+          "rejected_alternatives": "",
+          "title": "How to structure the test suite for the storage layer",
+          "type": "OPEN_QUESTION"
+        }
+      ],
+      "new_keys": [],
+      "raw_response": "[\n  {\n    \"type\": \"DECISION\",\n    \"key\": \"datastore.primary\",\n    \"title\": \"Primary datastore is PostgreSQL\",\n    \"body\": \"Chosen for relational queries involving projects, conversations, and messages since document-shaped data caused join friction.\",\n    \"rejected_alternatives\": \"MongoDB - abandoned due to schema churn during prototyping and awkward join requirements.\",\n    \"importance\": 5,\n    \"resolves_key\": null\n  },\n  {\n    \"type\": \"DECISION\",\n    \"key\": \"data.orm\",\n    \"title\": \"No ORM will be used\",\n    \"body\": \"Will write SQL or direct driver calls instead of using an ORM layer.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 4,\n    \"resolves_key\": null\n  },\n  {\n    \"type\": \"OPEN_QUESTION\",\n    \"key\": \"test.strategy.storage\",\n    \"title\": \"How to structure the test suite for the storage layer\",\n    \"body\": \"Starting with storage-layer round-trip tests, followed by a thin layer over query helpers.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 3,\n    \"resolves_key\": null\n  }\n]",
+      "resolves": [],
+      "reused_keys": [
+        "datastore.primary",
+        "data.orm",
+        "test.strategy.storage"
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "recorded_at": "2026-08-08T09:43:59+00:00",
+  "title": "A decision is revised; the slot must be reused, not re-minted"
+}

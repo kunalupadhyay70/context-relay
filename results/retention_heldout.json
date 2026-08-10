@@ -1,0 +1,1772 @@
+{
+  "measured_at": "2026-08-10T02:47:17+00:00",
+  "note": "Held-out fixtures only. Development fixture excluded from aggregate. N = 18 unique questions \u00d7 3 budget conditions = 54 question-budget evaluations.",
+  "sample_metadata": {
+    "heldout_fixture_count": 3,
+    "unique_question_count": 18,
+    "budget_condition_count": 3,
+    "question_budget_evaluations": 54
+  },
+  "fixtures": {
+    "heldout_a_arch": {
+      "30pct": {
+        "keyed_memory": {
+          "context_recall": 0.3333,
+          "current_state_recall": "1/2 = 0.50",
+          "current_after_supersession_recall": "0/1 = 0.00",
+          "superseded_history_recall": "\u2014/\u2014",
+          "long_range_recall": "1/4 = 0.25",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 384,
+          "budget": 385,
+          "window_messages": 8,
+          "history_messages": 64,
+          "section_tokens": {
+            "PREAMBLE": 72,
+            "PROJECT": 3,
+            "COVERAGE": 32,
+            "ACTIVE DECISIONS": 68,
+            "USER PREFERENCES": 42,
+            "RECENT DIALOGUE": 165
+          },
+          "questions": [
+            {
+              "id": "api_framework",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "auth_strategy",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "jwt",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "auth.strategy: Authentication uses JWT tokens"
+            },
+            {
+              "id": "database",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "postgresql",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "database.primary: Primary database is PostgreSQL"
+            },
+            {
+              "id": "cache_decision",
+              "category": "current_after_supersession",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "python_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "api_versioning",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 1,
+              "total": 4
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_after_supersession": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.1667,
+          "current_state_recall": "1/2 = 0.50",
+          "current_after_supersession_recall": "0/1 = 0.00",
+          "superseded_history_recall": "\u2014/\u2014",
+          "long_range_recall": "0/4 = 0.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 261,
+          "budget": 385,
+          "window_messages": 8,
+          "history_messages": 64,
+          "section_tokens": {
+            "PREAMBLE": 69,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "RECENT DIALOGUE": 158
+          },
+          "questions": [
+            {
+              "id": "api_framework",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "auth_strategy",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "database",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "postgresql",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "ER: Just to confirm \u2014 database is still PostgreSQL, nothing changed.\n\nASSISTANT: Confirmed"
+            },
+            {
+              "id": "cache_decision",
+              "category": "current_after_supersession",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "python_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "api_versioning",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 0,
+              "total": 4
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_after_supersession": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        }
+      },
+      "50pct": {
+        "keyed_memory": {
+          "context_recall": 0.5,
+          "current_state_recall": "1/2 = 0.50",
+          "current_after_supersession_recall": "0/1 = 0.00",
+          "superseded_history_recall": "\u2014/\u2014",
+          "long_range_recall": "2/4 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 456,
+          "budget": 641,
+          "window_messages": 8,
+          "history_messages": 64,
+          "section_tokens": {
+            "PREAMBLE": 72,
+            "PROJECT": 3,
+            "COVERAGE": 32,
+            "ACTIVE DECISIONS": 140,
+            "USER PREFERENCES": 42,
+            "RECENT DIALOGUE": 165
+          },
+          "questions": [
+            {
+              "id": "api_framework",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "fastapi",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "api.framework: API framework is FastAPI"
+            },
+            {
+              "id": "auth_strategy",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "jwt",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "auth.strategy: Authentication uses JWT tokens"
+            },
+            {
+              "id": "database",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "postgresql",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "database.primary: Primary database is PostgreSQL"
+            },
+            {
+              "id": "cache_decision",
+              "category": "current_after_supersession",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "python_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "api_versioning",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 2,
+              "total": 4
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_after_supersession": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.3333,
+          "current_state_recall": "1/2 = 0.50",
+          "current_after_supersession_recall": "0/1 = 0.00",
+          "superseded_history_recall": "\u2014/\u2014",
+          "long_range_recall": "1/4 = 0.25",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 454,
+          "budget": 641,
+          "window_messages": 16,
+          "history_messages": 64,
+          "section_tokens": {
+            "PREAMBLE": 67,
+            "PROJECT": 3,
+            "COVERAGE": 30,
+            "RECENT DIALOGUE": 353
+          },
+          "questions": [
+            {
+              "id": "api_framework",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "auth_strategy",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "jwt",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "ken, not parse it.\n\nUSER: How do I test JWT validation without mocking the whole au"
+            },
+            {
+              "id": "database",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "postgresql",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "ER: Just to confirm \u2014 database is still PostgreSQL, nothing changed.\n\nASSISTANT: Confirmed"
+            },
+            {
+              "id": "cache_decision",
+              "category": "current_after_supersession",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "python_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "api_versioning",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 1,
+              "total": 4
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_after_supersession": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        }
+      },
+      "70pct": {
+        "keyed_memory": {
+          "context_recall": 0.6667,
+          "current_state_recall": "1/2 = 0.50",
+          "current_after_supersession_recall": "0/1 = 0.00",
+          "superseded_history_recall": "\u2014/\u2014",
+          "long_range_recall": "3/4 = 0.75",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 691,
+          "budget": 897,
+          "window_messages": 16,
+          "history_messages": 64,
+          "section_tokens": {
+            "PREAMBLE": 70,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "ACTIVE DECISIONS": 177,
+            "USER PREFERENCES": 41,
+            "RECENT DIALOGUE": 368
+          },
+          "questions": [
+            {
+              "id": "api_framework",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "fastapi",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "api.framework: API framework is FastAPI"
+            },
+            {
+              "id": "auth_strategy",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "jwt",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "auth.strategy: Authentication uses JWT tokens"
+            },
+            {
+              "id": "database",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "postgresql",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "database.primary: Primary database is PostgreSQL"
+            },
+            {
+              "id": "cache_decision",
+              "category": "current_after_supersession",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "python_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "api_versioning",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "/v1",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "api.versioning: API versioning via URL prefix /v1"
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 3,
+              "total": 4
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_after_supersession": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.6667,
+          "current_state_recall": "2/2 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "\u2014/\u2014",
+          "long_range_recall": "2/4 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 798,
+          "budget": 897,
+          "window_messages": 32,
+          "history_messages": 64,
+          "section_tokens": {
+            "PREAMBLE": 66,
+            "PROJECT": 3,
+            "COVERAGE": 30,
+            "RECENT DIALOGUE": 700
+          },
+          "questions": [
+            {
+              "id": "api_framework",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "fastapi",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "?\n\nASSISTANT: 422 Unprocessable Entity. FastAPI returns this automatically for Pydantic"
+            },
+            {
+              "id": "auth_strategy",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "jwt",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "o the framework decision.\n\nUSER: Should JWT tokens have an expiry?\n\nASSISTANT: Yes."
+            },
+            {
+              "id": "database",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "postgresql",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "ER: Just to confirm \u2014 database is still PostgreSQL, nothing changed.\n\nASSISTANT: Confirmed"
+            },
+            {
+              "id": "cache_decision",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "no cache",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "layer in the MVP.\n\nASSISTANT: Updated: no cache for the MVP. The earlier Redis plan is"
+            },
+            {
+              "id": "python_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "api_versioning",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 2,
+              "total": 4
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            }
+          }
+        }
+      }
+    },
+    "heldout_b_ml": {
+      "30pct": {
+        "keyed_memory": {
+          "context_recall": 0.5,
+          "current_state_recall": "2/3 = 0.67",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "1/1 = 1.00",
+          "long_range_recall": "0/2 = 0.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 326,
+          "budget": 342,
+          "window_messages": 7,
+          "history_messages": 60,
+          "section_tokens": {
+            "PREAMBLE": 71,
+            "PROJECT": 3,
+            "COVERAGE": 32,
+            "ACTIVE DECISIONS": 62,
+            "RECENT DIALOGUE": 157
+          },
+          "questions": [
+            {
+              "id": "model_family",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "bert-base",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "model.family: Model family is BERT-base"
+            },
+            {
+              "id": "eval_metric",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "macro",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": ". Report mean and standard deviation of macro F1.\n\nUSER: Three seeds, report mean and"
+            },
+            {
+              "id": "dataset",
+              "category": "current_decision",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "old_model",
+              "category": "superseded_history",
+              "hit": true,
+              "matched_phrase": "distilbert",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "model.family: Model family is BERT-base"
+            },
+            {
+              "id": "batch_size",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "optimizer",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 1,
+              "total": 1
+            },
+            "long_range_fact": {
+              "correct": 0,
+              "total": 2
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.1667,
+          "current_state_recall": "1/3 = 0.33",
+          "current_after_supersession_recall": "0/1 = 0.00",
+          "superseded_history_recall": "0/1 = 0.00",
+          "long_range_recall": "0/2 = 0.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 257,
+          "budget": 342,
+          "window_messages": 7,
+          "history_messages": 60,
+          "section_tokens": {
+            "PREAMBLE": 70,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "RECENT DIALOGUE": 153
+          },
+          "questions": [
+            {
+              "id": "model_family",
+              "category": "current_after_supersession",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "eval_metric",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "macro",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": ". Report mean and standard deviation of macro F1.\n\nUSER: Three seeds, report mean and"
+            },
+            {
+              "id": "dataset",
+              "category": "current_decision",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "old_model",
+              "category": "superseded_history",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "batch_size",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "optimizer",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "current_after_supersession": {
+              "correct": 0,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 0,
+              "total": 1
+            },
+            "long_range_fact": {
+              "correct": 0,
+              "total": 2
+            }
+          }
+        }
+      },
+      "50pct": {
+        "keyed_memory": {
+          "context_recall": 0.6667,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "1/1 = 1.00",
+          "long_range_recall": "0/2 = 0.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 503,
+          "budget": 570,
+          "window_messages": 15,
+          "history_messages": 60,
+          "section_tokens": {
+            "PREAMBLE": 69,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "ACTIVE DECISIONS": 91,
+            "RECENT DIALOGUE": 309
+          },
+          "questions": [
+            {
+              "id": "model_family",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "bert-base",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "model.family: Model family is BERT-base"
+            },
+            {
+              "id": "eval_metric",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "macro",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "NT: Validation loss for early stopping. Macro F1 for model selection.\n\nUSER: Confirmi"
+            },
+            {
+              "id": "dataset",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "ag news",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "dataset.name: Dataset is AG News (four-class text classification)"
+            },
+            {
+              "id": "old_model",
+              "category": "superseded_history",
+              "hit": true,
+              "matched_phrase": "distilbert",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "model.family: Model family is BERT-base"
+            },
+            {
+              "id": "batch_size",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "optimizer",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 1,
+              "total": 1
+            },
+            "long_range_fact": {
+              "correct": 0,
+              "total": 2
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.3333,
+          "current_state_recall": "2/3 = 0.67",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "0/1 = 0.00",
+          "long_range_recall": "0/2 = 0.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 402,
+          "budget": 570,
+          "window_messages": 15,
+          "history_messages": 60,
+          "section_tokens": {
+            "PREAMBLE": 67,
+            "PROJECT": 3,
+            "COVERAGE": 30,
+            "RECENT DIALOGUE": 302
+          },
+          "questions": [
+            {
+              "id": "model_family",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "bert-base",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "zer matching your model checkpoint. For BERT-base, that is bert-base-uncased. Truncate at"
+            },
+            {
+              "id": "eval_metric",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "macro",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "NT: Validation loss for early stopping. Macro F1 for model selection.\n\nUSER: Confirmi"
+            },
+            {
+              "id": "dataset",
+              "category": "current_decision",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "old_model",
+              "category": "superseded_history",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "batch_size",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "optimizer",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 1,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 0,
+              "total": 1
+            },
+            "long_range_fact": {
+              "correct": 0,
+              "total": 2
+            }
+          }
+        }
+      },
+      "70pct": {
+        "keyed_memory": {
+          "context_recall": 0.6667,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "1/1 = 1.00",
+          "long_range_recall": "0/2 = 0.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 576,
+          "budget": 799,
+          "window_messages": 15,
+          "history_messages": 60,
+          "section_tokens": {
+            "PREAMBLE": 69,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "ACTIVE DECISIONS": 161,
+            "RECENT DIALOGUE": 311
+          },
+          "questions": [
+            {
+              "id": "model_family",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "bert-base",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "model.family: Model family is BERT-base"
+            },
+            {
+              "id": "eval_metric",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "macro",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "eval.metric: Primary evaluation metric is macro-averaged F1"
+            },
+            {
+              "id": "dataset",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "ag news",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "dataset.name: Dataset is AG News (four-class text classification)"
+            },
+            {
+              "id": "old_model",
+              "category": "superseded_history",
+              "hit": true,
+              "matched_phrase": "distilbert",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "model.family: Model family is BERT-base"
+            },
+            {
+              "id": "batch_size",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "optimizer",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            }
+          ],
+          "recall_by_category": {
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 1,
+              "total": 1
+            },
+            "long_range_fact": {
+              "correct": 0,
+              "total": 2
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.6667,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "0/1 = 0.00",
+          "long_range_recall": "1/2 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 625,
+          "budget": 799,
+          "window_messages": 30,
+          "history_messages": 60,
+          "section_tokens": {
+            "PREAMBLE": 65,
+            "PROJECT": 3,
+            "COVERAGE": 29,
+            "RECENT DIALOGUE": 528
+          },
+          "questions": [
+            {
+              "id": "model_family",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "bert-base",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "zer matching your model checkpoint. For BERT-base, that is bert-base-uncased. Truncate at"
+            },
+            {
+              "id": "eval_metric",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "macro",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "l at the epoch with the best validation macro F1. That is the checkpoint you use for"
+            },
+            {
+              "id": "dataset",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "ag news",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": ".\n\nUSER: Confirming -- dataset is still AG News, nothing changed.\n\nASSISTANT: Confirmed"
+            },
+            {
+              "id": "old_model",
+              "category": "superseded_history",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "batch_size",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "optimizer",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "adamw",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "hat point.\n\n[RECENT DIALOGUE]\nUSER: For AdamW, what learning rate?\n\nASSISTANT: 2e-5 t"
+            }
+          ],
+          "recall_by_category": {
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 0,
+              "total": 1
+            },
+            "long_range_fact": {
+              "correct": 1,
+              "total": 2
+            }
+          }
+        }
+      }
+    },
+    "heldout_c_debug": {
+      "30pct": {
+        "keyed_memory": {
+          "context_recall": 0.8333,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "1/1 = 1.00",
+          "long_range_recall": "1/2 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 319,
+          "budget": 365,
+          "window_messages": 7,
+          "history_messages": 62,
+          "section_tokens": {
+            "PREAMBLE": 71,
+            "PROJECT": 3,
+            "COVERAGE": 32,
+            "ACTIVE DECISIONS": 67,
+            "RECENT DIALOGUE": 145
+          },
+          "questions": [
+            {
+              "id": "nodejs_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "storage_backend",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "dynamodb",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "storage.backend: Storage backend is DynamoDB"
+            },
+            {
+              "id": "logging",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "cloudwatch",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "t in CI.\n\nUSER: Add to the list: set up CloudWatch alarms for the error rate before going"
+            },
+            {
+              "id": "old_storage",
+              "category": "superseded_history",
+              "hit": true,
+              "matched_phrase": "mysql",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "storage.backend: Storage backend is DynamoDB"
+            },
+            {
+              "id": "hosting",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "lambda",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "B  [2026-08-10]\n    why: Better fit for Lambda's ephemeral connection pattern; MySQL h"
+            },
+            {
+              "id": "test_command",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "npm test",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "[RECENT DIALOGUE]\nASSISTANT: Confirmed: npm test in CI.\n\nUSER: Add to the list: set up C"
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 1,
+              "total": 2
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 1,
+              "total": 1
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.6667,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "0/1 = 0.00",
+          "long_range_recall": "1/2 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 244,
+          "budget": 365,
+          "window_messages": 7,
+          "history_messages": 62,
+          "section_tokens": {
+            "PREAMBLE": 69,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "RECENT DIALOGUE": 140
+          },
+          "questions": [
+            {
+              "id": "nodejs_version",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "18",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "t_k_only\n\n[COVERAGE]\nVerbatim from msg 118; 55 earlier message(s) of 62 not includ"
+            },
+            {
+              "id": "storage_backend",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "dynamodb",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "fore go-live.\n\nUSER: One more: how does DynamoDB handle transactions?\n\nASSISTANT: Transa"
+            },
+            {
+              "id": "logging",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "cloudwatch",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "t in CI.\n\nUSER: Add to the list: set up CloudWatch alarms for the error rate before going"
+            },
+            {
+              "id": "old_storage",
+              "category": "superseded_history",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "hosting",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "test_command",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "npm test",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "[RECENT DIALOGUE]\nASSISTANT: Confirmed: npm test in CI.\n\nUSER: Add to the list: set up C"
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 1,
+              "total": 2
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        }
+      },
+      "50pct": {
+        "keyed_memory": {
+          "context_recall": 0.8333,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "1/1 = 1.00",
+          "long_range_recall": "1/2 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 534,
+          "budget": 608,
+          "window_messages": 15,
+          "history_messages": 62,
+          "section_tokens": {
+            "PREAMBLE": 69,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "ACTIVE DECISIONS": 122,
+            "RECENT DIALOGUE": 308
+          },
+          "questions": [
+            {
+              "id": "nodejs_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "storage_backend",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "dynamodb",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "storage.backend: Storage backend is DynamoDB"
+            },
+            {
+              "id": "logging",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "cloudwatch",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "SSISTANT: Good choice. pino's output is CloudWatch-friendly out of the box.\n\nUSER: Is Clou"
+            },
+            {
+              "id": "old_storage",
+              "category": "superseded_history",
+              "hit": true,
+              "matched_phrase": "mysql",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "storage.backend: Storage backend is DynamoDB"
+            },
+            {
+              "id": "hosting",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "lambda",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "hosting.platform: Hosting platform is AWS Lambda"
+            },
+            {
+              "id": "test_command",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "npm test",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "runtime needed.\n\nUSER: And in CI, still npm test?\n\nASSISTANT: Confirmed: npm test in CI."
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 1,
+              "total": 2
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 1,
+              "total": 1
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.6667,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "0/1 = 0.00",
+          "long_range_recall": "1/2 = 0.50",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 400,
+          "budget": 608,
+          "window_messages": 15,
+          "history_messages": 62,
+          "section_tokens": {
+            "PREAMBLE": 67,
+            "PROJECT": 3,
+            "COVERAGE": 30,
+            "RECENT DIALOGUE": 300
+          },
+          "questions": [
+            {
+              "id": "nodejs_version",
+              "category": "long_range_fact",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "storage_backend",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "dynamodb",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "fore go-live.\n\nUSER: One more: how does DynamoDB handle transactions?\n\nASSISTANT: Transa"
+            },
+            {
+              "id": "logging",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "cloudwatch",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "SSISTANT: Good choice. pino's output is CloudWatch-friendly out of the box.\n\nUSER: Is Clou"
+            },
+            {
+              "id": "old_storage",
+              "category": "superseded_history",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "hosting",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "lambda",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "How do I run integration tests for the Lambda handler locally?\n\nASSISTANT: Invoke the"
+            },
+            {
+              "id": "test_command",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "npm test",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "runtime needed.\n\nUSER: And in CI, still npm test?\n\nASSISTANT: Confirmed: npm test in CI."
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 1,
+              "total": 2
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        }
+      },
+      "70pct": {
+        "keyed_memory": {
+          "context_recall": 1.0,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "1/1 = 1.00",
+          "long_range_recall": "2/2 = 1.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 564,
+          "budget": 851,
+          "window_messages": 15,
+          "history_messages": 62,
+          "section_tokens": {
+            "PREAMBLE": 69,
+            "PROJECT": 3,
+            "COVERAGE": 31,
+            "ACTIVE DECISIONS": 151,
+            "RECENT DIALOGUE": 309
+          },
+          "questions": [
+            {
+              "id": "nodejs_version",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "node.js 18",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "runtime.version: Runtime is Node.js 18"
+            },
+            {
+              "id": "storage_backend",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "dynamodb",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "storage.backend: Storage backend is DynamoDB"
+            },
+            {
+              "id": "logging",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "cloudwatch",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "SSISTANT: Good choice. pino's output is CloudWatch-friendly out of the box.\n\nUSER: Is Clou"
+            },
+            {
+              "id": "old_storage",
+              "category": "superseded_history",
+              "hit": true,
+              "matched_phrase": "mysql",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "storage.backend: Storage backend is DynamoDB"
+            },
+            {
+              "id": "hosting",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "lambda",
+              "stale": false,
+              "evidence_source": "structured_memory",
+              "matched_evidence": "hosting.platform: Hosting platform is AWS Lambda"
+            },
+            {
+              "id": "test_command",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "npm test",
+              "stale": false,
+              "evidence_source": "rendered_text",
+              "matched_evidence": "runtime needed.\n\nUSER: And in CI, still npm test?\n\nASSISTANT: Confirmed: npm test in CI."
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 2,
+              "total": 2
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 1,
+              "total": 1
+            }
+          }
+        },
+        "last_k_only": {
+          "context_recall": 0.8333,
+          "current_state_recall": "3/3 = 1.00",
+          "current_after_supersession_recall": "1/1 = 1.00",
+          "superseded_history_recall": "0/1 = 0.00",
+          "long_range_recall": "2/2 = 1.00",
+          "diagnostic": {
+            "stale_phrase_diagnostic": 0.0
+          },
+          "context_tokens_used": 735,
+          "budget": 851,
+          "window_messages": 31,
+          "history_messages": 62,
+          "section_tokens": {
+            "PREAMBLE": 66,
+            "PROJECT": 3,
+            "COVERAGE": 29,
+            "RECENT DIALOGUE": 637
+          },
+          "questions": [
+            {
+              "id": "nodejs_version",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "node 18",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "Manager and fetch at cold start.\n\nUSER: Node 18 is still the runtime \u2014 no change there."
+            },
+            {
+              "id": "storage_backend",
+              "category": "current_after_supersession",
+              "hit": true,
+              "matched_phrase": "dynamodb",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "fore go-live.\n\nUSER: One more: how does DynamoDB handle transactions?\n\nASSISTANT: Transa"
+            },
+            {
+              "id": "logging",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "cloudwatch",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "nchanged.\n\nUSER: How should I structure CloudWatch log groups?\n\nASSISTANT: One log group p"
+            },
+            {
+              "id": "old_storage",
+              "category": "superseded_history",
+              "hit": false,
+              "matched_phrase": "",
+              "stale": false,
+              "evidence_source": "none",
+              "matched_evidence": ""
+            },
+            {
+              "id": "hosting",
+              "category": "long_range_fact",
+              "hit": true,
+              "matched_phrase": "lambda",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "CENT DIALOGUE]\nASSISTANT: Recorded: AWS Lambda as the hosting platform.\n\nUSER: Is ECS/"
+            },
+            {
+              "id": "test_command",
+              "category": "current_decision",
+              "hit": true,
+              "matched_phrase": "npm test",
+              "stale": false,
+              "evidence_source": "recent_dialogue",
+              "matched_evidence": "runtime needed.\n\nUSER: And in CI, still npm test?\n\nASSISTANT: Confirmed: npm test in CI."
+            }
+          ],
+          "recall_by_category": {
+            "long_range_fact": {
+              "correct": 2,
+              "total": 2
+            },
+            "current_after_supersession": {
+              "correct": 1,
+              "total": 1
+            },
+            "current_decision": {
+              "correct": 2,
+              "total": 2
+            },
+            "superseded_history": {
+              "correct": 0,
+              "total": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "keyed_memory": {
+      "overall_context_recall": {
+        "correct": 36,
+        "total": 54,
+        "recall": 0.6667
+      },
+      "current_state_recall": {
+        "correct": 20,
+        "total": 24,
+        "recall": 0.8333
+      },
+      "long_range_recall": {
+        "correct": 10,
+        "total": 24,
+        "recall": 0.4167
+      },
+      "current_after_supersession_recall": {
+        "correct": 6,
+        "total": 9,
+        "recall": 0.6667
+      },
+      "superseded_history_recall": {
+        "correct": 6,
+        "total": 6,
+        "recall": 1.0
+      }
+    },
+    "last_k_only": {
+      "overall_context_recall": {
+        "correct": 27,
+        "total": 54,
+        "recall": 0.5
+      },
+      "current_state_recall": {
+        "correct": 19,
+        "total": 24,
+        "recall": 0.7917
+      },
+      "long_range_recall": {
+        "correct": 8,
+        "total": 24,
+        "recall": 0.3333
+      },
+      "current_after_supersession_recall": {
+        "correct": 6,
+        "total": 9,
+        "recall": 0.6667
+      },
+      "superseded_history_recall": {
+        "correct": 0,
+        "total": 6,
+        "recall": 0.0
+      }
+    }
+  }
+}

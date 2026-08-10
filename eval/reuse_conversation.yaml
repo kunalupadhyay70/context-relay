@@ -1,0 +1,124 @@
+# 60-message conversation for the key-reuse gate.
+#
+# Design constraints that make the metric mean something:
+#
+#  1. No user message ever contains a key string. If the conversation said
+#     "datastore.primary" out loud, the model would copy it and the measurement
+#     would be of nothing.
+#  2. Slots are established early and revisited late, with unrelated discussion
+#     between, so the original evidence has fallen outside the 14-message
+#     extraction window by the time the revision arrives. Reuse then depends on
+#     the ACTIVE items in the prompt -- which is the mechanism under test --
+#     rather than on the model re-reading the original statement.
+#  3. Revisits are a mix: genuine revisions, unchanged restatements, and one
+#     resolution. An extractor that only handles revision would score well on a
+#     fixture of pure revisions and badly in real use.
+#
+# `opportunities` are the ground truth. A reuse opportunity exists at an
+# extraction point when the window refers to a slot that is ALREADY in the
+# store. New memories are not opportunities and must not inflate the
+# denominator -- there was no key available to reuse.
+#
+# `evidence` terms are used ONLY to classify a produced key as drift-on-a-slot
+# versus a genuinely new memory when scoring. They are never used to merge keys
+# in the database; that would hide extractor failure and could fuse genuinely
+# distinct memories.
+
+extract_after: [10, 20, 30, 40, 50, 60]
+
+slots:
+  datastore:
+    evidence: [mongo, mongodb, postgres, postgresql, datastore, database, storage, store, sqlite]
+    types: [DECISION, FACT]
+  response_style:
+    evidence: [concise, brief, terse, short, verbose, preamble, length, explanation, bullet, prose]
+    types: [PREFERENCE, CONSTRAINT]
+  ui_framework:
+    evidence: [streamlit, ui, interface, frontend, framework, dashboard]
+    types: [DECISION, FACT]
+  deploy_target:
+    evidence: [deploy, deployment, host, hosting, platform, fly, render, ship]
+    types: [OPEN_QUESTION, TASK, DECISION]
+
+# At each extraction point: which slots the window refers to that are already
+# established. Everything else the model finds is a legitimately new memory.
+opportunities:
+  10: []                                # first pass; nothing exists yet
+  20: [response_style]                  # restated in different words
+  30: [datastore]                       # restated unchanged
+  40: [response_style]                  # genuinely revised
+  50: [datastore, deploy_target]        # revised; question answered
+  60: [ui_framework]                    # restated unchanged
+
+messages:
+  # --- 1-10: establish datastore and response style -------------------------
+  - [user, "Kicking off the storage layer. Primary store is MongoDB -- the schema is still moving and flexible documents beat migrations right now."]
+  - [assistant, "Recorded: MongoDB as the primary store, chosen for schema flexibility."]
+  - [user, "How should I lay out the package directories?"]
+  - [assistant, "One package per concern, with the adapters isolated from everything that assembles context."]
+  - [user, "Also, keep your answers short. I don't want padded explanations."]
+  - [assistant, "Understood."]
+  - [user, "What Python version should I target?"]
+  - [assistant, "3.11 or later, for the newer typing syntax."]
+  - [user, "Fine. Any reason not to use the standard library sqlite module directly?"]
+  - [assistant, "No -- six tables is well under the point where an ORM pays for itself."]
+
+  # --- 11-20: unrelated work, then the style preference in new words --------
+  - [user, "Let's talk about the interface. What are the options?"]
+  - [assistant, "A web app needs an API layer; an in-process tool does not."]
+  - [user, "Then the UI is Streamlit. In-process, no API layer, and the whole thing stays one deployable."]
+  - [assistant, "Recorded: Streamlit for the interface."]
+  - [user, "How do I test something that talks to a model?"]
+  - [assistant, "Put a deterministic double behind the same interface and let the real one be opt-in."]
+  - [user, "Good. What about token counting?"]
+  - [assistant, "Ask the provider where it offers an endpoint, and flag the answer when it is only an estimate."]
+  - [user, "One more thing on how you write to me: stop opening with a restatement of my question. Straight to the answer."]
+  - [assistant, "Noted -- no preamble."]
+
+  # --- 21-30: open question, then the store restated unchanged --------------
+  - [user, "Something I don't want to lose track of: I still have no idea where this gets deployed."]
+  - [assistant, "Recorded as open -- deployment target undecided."]
+  - [user, "Does the interface choice constrain that?"]
+  - [assistant, "It needs a long-running process, so serverless is out."]
+  - [user, "What does a context packet actually contain?"]
+  - [assistant, "A preamble, a coverage statement, the active memory, and the recent turns verbatim."]
+  - [user, "Why does the coverage line matter?"]
+  - [assistant, "A model that knows its context is partial asks; one that assumes it is complete invents."]
+  - [user, "Just to confirm where we landed earlier -- we are still on the document store for now, nothing has changed there."]
+  - [assistant, "Confirmed, no change to the storage decision."]
+
+  # --- 31-40: filler, then the style preference genuinely revised -----------
+  - [user, "How often should memory extraction run?"]
+  - [assistant, "Every ten messages, with a window that overlaps the previous one."]
+  - [user, "Why overlap?"]
+  - [assistant, "So a decision that straddles a boundary is not lost. Re-reading is free when writes are keyed."]
+  - [user, "What stops the same decision being written twice?"]
+  - [assistant, "An unchanged value is a no-op rather than a new revision."]
+  - [user, "Makes sense."]
+  - [assistant, "Anything else on extraction?"]
+  - [user, "Actually, revise how you write to me. Short is still right, but use bullet points for anything with more than two parts -- prose lists are hard to scan."]
+  - [assistant, "Understood: concise, and bullets for multi-part answers."]
+
+  # --- 41-50: the store genuinely revised; the open question answered -------
+  - [user, "I've been writing the query layer and it is almost entirely joins across projects, conversations and messages."]
+  - [assistant, "That is relational data wearing a document costume."]
+  - [user, "What would migrating cost at this point?"]
+  - [assistant, "Little -- the tables are young and the query surface is small."]
+  - [user, "Then let's change it. Relational is the right shape: PostgreSQL becomes the primary store. The document approach caused enough schema churn during prototyping that migrations were painful."]
+  - [assistant, "Switched. PostgreSQL is the primary store, with the document store rejected for schema churn."]
+  - [user, "Does that break the no-ORM rule?"]
+  - [assistant, "No. Direct SQL is if anything easier against a relational store."]
+  - [user, "Good. And on the question I left open earlier -- it's settled now. We ship on Fly.io, because it runs the long-lived process without a container rewrite."]
+  - [assistant, "Deployment target decided: Fly.io. That closes the open question."]
+
+  # --- 51-60: filler, then the interface restated unchanged -----------------
+  - [user, "What goes in the inspector panel?"]
+  - [assistant, "Packet size by section, the items that made it in, and the superseded values struck through."]
+  - [user, "Why show the superseded ones at all?"]
+  - [assistant, "It is the only visible evidence that supersession fired rather than the old value simply vanishing."]
+  - [user, "Fair. How big should the recent-dialogue share be?"]
+  - [assistant, "Just under half the budget, with anything unspent by other sections cascading into it."]
+  - [user, "For the record, the interface plan hasn't moved -- still the same in-process choice we made earlier, no API layer."]
+  - [assistant, "Confirmed, no change to the interface decision."]
+  - [user, "Add one thing to my list: I need to write the README before mid-September."]
+  - [assistant, "Task recorded -- README before mid-September."]

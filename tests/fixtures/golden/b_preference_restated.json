@@ -1,0 +1,91 @@
+{
+  "extract_window": 14,
+  "final_active": [
+    {
+      "body": "User prefers concise answers without padding, preamble, or summarizing the user's question first.",
+      "importance": 4,
+      "key": "response.style",
+      "rejected_alternatives": "Opening replies with a summary or restatement of the question",
+      "title": "Concise explanations without padding or restatement",
+      "type": "PREFERENCE"
+    }
+  ],
+  "final_keys": [
+    {
+      "count": 1,
+      "key": "response.style",
+      "status": "ACTIVE"
+    },
+    {
+      "count": 1,
+      "key": "response.style",
+      "status": "SUPERSEDED"
+    }
+  ],
+  "fixture_id": "b_preference_restated",
+  "model": "gemini-3.5-flash-lite",
+  "passes": [
+    {
+      "active_before": [],
+      "after_message": 4,
+      "applied": {
+        "inserted": 1,
+        "resolved": 0,
+        "superseded": 0,
+        "unchanged": 0
+      },
+      "items": [
+        {
+          "body": "User prefers concise answers and no padding in the assistant's responses.",
+          "importance": 4,
+          "key": "response.style",
+          "rejected_alternatives": "",
+          "title": "Concise explanations without padding",
+          "type": "PREFERENCE"
+        }
+      ],
+      "new_keys": [
+        "response.style"
+      ],
+      "raw_response": "[\n  {\n    \"type\": \"PREFERENCE\",\n    \"key\": \"response.style\",\n    \"title\": \"Concise explanations without padding\",\n    \"body\": \"User prefers concise answers and no padding in the assistant's responses.\",\n    \"rejected_alternatives\": \"\",\n    \"importance\": 4,\n    \"resolves_key\": null\n  }\n]",
+      "resolves": [],
+      "reused_keys": []
+    },
+    {
+      "active_before": [
+        {
+          "body": "User prefers concise answers and no padding in the assistant's responses.",
+          "key": "response.style",
+          "title": "Concise explanations without padding",
+          "type": "PREFERENCE"
+        }
+      ],
+      "after_message": 10,
+      "applied": {
+        "inserted": 0,
+        "resolved": 0,
+        "superseded": 1,
+        "unchanged": 0
+      },
+      "items": [
+        {
+          "body": "User prefers concise answers without padding, preamble, or summarizing the user's question first.",
+          "importance": 4,
+          "key": "response.style",
+          "rejected_alternatives": "Opening replies with a summary or restatement of the question",
+          "title": "Concise explanations without padding or restatement",
+          "type": "PREFERENCE"
+        }
+      ],
+      "new_keys": [],
+      "raw_response": "[\n  {\n    \"type\": \"PREFERENCE\",\n    \"key\": \"response.style\",\n    \"title\": \"Concise explanations without padding or restatement\",\n    \"body\": \"User prefers concise answers without padding, preamble, or summarizing the user's question first.\",\n    \"rejected_alternatives\": \"Opening replies with a summary or restatement of the question\",\n    \"importance\": 4,\n    \"resolves_key\": null\n  }\n]",
+      "resolves": [],
+      "reused_keys": [
+        "response.style"
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "recorded_at": "2026-08-08T09:58:06+00:00",
+  "title": "A preference is restated in different words; it is one slot, not two"
+}

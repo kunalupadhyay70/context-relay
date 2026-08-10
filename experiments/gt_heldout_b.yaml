@@ -1,0 +1,118 @@
+# Ground truth for held-out fixture B — ML experiment planning
+#
+# Fixture: experiments/heldout_b_ml.yaml (60 messages, 1141 estimated tokens)
+#
+# Budget policy: relative to total fixture size (pre-computed before measurement).
+#   T = 1141 estimated tokens
+#   budget_30 = round(T * 0.30) = 342
+#   budget_50 = round(T * 0.50) = 570
+#   budget_70 = round(T * 0.70) = 799
+#
+# Categories:
+#   current_decision  — primary evidence in final ~25% of conversation (msgs 46-60)
+#   long_range_fact   — primary evidence in first ~33% of conversation (msgs 1-20)
+#   supersession      — value that replaced an earlier value at the same key
+#
+# Supersession: DistilBERT (initial model) → BERT-base (msg 23-24)
+# Distractors: GPT-2 (msgs 13-14), T5 (msgs 15-16), accuracy metric (msgs 25-28), RoBERTa (msgs 29-30)
+#
+# THIS FILE WAS WRITTEN BEFORE RUNNING ANY BENCHMARK.
+
+budgets:
+  "30pct": 342
+  "50pct": 570
+  "70pct": 799
+
+memory_items:
+  - type: DECISION
+    key: model.family
+    title: "Model family is BERT-base"
+    body: "Switched from DistilBERT after BERT-base showed 3-point macro F1 improvement."
+    rejected_alternatives: "DistilBERT - lower validation performance (88 vs 91 macro F1)"
+    importance: 5
+
+  - type: DECISION
+    key: eval.metric
+    title: "Primary evaluation metric is macro-averaged F1"
+    body: "Treats each class equally regardless of support; better than accuracy for imbalanced classes."
+    rejected_alternatives: "Accuracy - hides per-class failure when one class dominates"
+    importance: 4
+
+  - type: DECISION
+    key: dataset.name
+    title: "Dataset is AG News (four-class text classification)"
+    body: "120k training samples."
+    rejected_alternatives: ""
+    importance: 4
+
+  - type: FACT
+    key: data.split
+    title: "Train/validation/test split is 80/10/10"
+    body: "Test set locked until final evaluation."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: FACT
+    key: batch.size
+    title: "Training batch size is 32"
+    body: "Safe default for BERT-class models on a single GPU."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: DECISION
+    key: optimizer.name
+    title: "Optimizer is AdamW with weight decay 0.01"
+    body: "Standard for fine-tuning transformers; prevents overfitting on small fine-tuning sets."
+    rejected_alternatives: ""
+    importance: 3
+
+questions:
+  - id: model_family
+    question: "What model family are we using for classification?"
+    expected_phrases: ["bert-base"]
+    superseded_phrases: ["distilbert"]
+    category: current_after_supersession
+    memory_key: model.family
+    note: "Superseded DistilBERT at msg 23-24; BERT-base confirmed throughout later conversation."
+
+  - id: eval_metric
+    question: "What is the primary evaluation metric?"
+    expected_phrases: ["macro", "f1"]
+    superseded_phrases: []
+    category: current_decision
+    memory_key: eval.metric
+    note: "Established msg 7-8; confirmed at msg 49-50 (final 25%). 'macro' and 'f1' both appear in context."
+
+  - id: dataset
+    question: "What dataset are we using?"
+    expected_phrases: ["ag news"]
+    superseded_phrases: []
+    category: current_decision
+    memory_key: dataset.name
+    note: "Established msg 1-2; confirmed msg 41-42 (final 30%)."
+
+  - id: old_model
+    question: "What model family did we start with before switching?"
+    expected_phrases: ["distilbert"]
+    superseded_phrases: []
+    category: superseded_history
+    memory_key: model.family
+    note: "DistilBERT was the original model (msg 3-4), superseded at msg 23-24.
+           keyed_memory finds it in rejected_alternatives of model.family item.
+           last_k finds it only if the supersession event is in its dialogue window."
+
+  - id: batch_size
+    question: "What batch size are we using for training?"
+    expected_phrases: ["32"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: batch.size
+    note: "Decided msg 11-12. Only occurrence in conversation. Outside any narrow window."
+
+  - id: optimizer
+    question: "What optimizer are we using?"
+    expected_phrases: ["adamw"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: optimizer.name
+    note: "Decided msg 17-18. Only primary occurrence. Outside any narrow window."

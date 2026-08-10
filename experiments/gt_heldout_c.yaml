@@ -1,0 +1,118 @@
+# Ground truth for held-out fixture C — Debugging / deployment project
+#
+# Fixture: experiments/heldout_c_debug.yaml (62 messages, 1216 estimated tokens)
+#
+# Budget policy: relative to total fixture size (pre-computed before measurement).
+#   T = 1216 estimated tokens
+#   budget_30 = round(T * 0.30) = 365
+#   budget_50 = round(T * 0.50) = 608
+#   budget_70 = round(T * 0.70) = 851
+#
+# Categories:
+#   current_decision  — primary evidence in final ~25% of conversation (msgs 47-62)
+#   long_range_fact   — primary evidence in first ~50% of conversation (msgs 1-31)
+#   supersession      — value that replaced an earlier value at the same key
+#
+# Supersession: MySQL (initial storage msg 3-4) → DynamoDB (msg 25-26)
+# Distractors: gRPC (msgs 11-16), Redis cache (msgs 13-16), ECS/Fargate (msgs 33-36)
+#
+# THIS FILE WAS WRITTEN BEFORE RUNNING ANY BENCHMARK.
+
+budgets:
+  "30pct": 365
+  "50pct": 608
+  "70pct": 851
+
+memory_items:
+  - type: DECISION
+    key: runtime.version
+    title: "Runtime is Node.js 18"
+    body: "LTS version; stable for production use."
+    rejected_alternatives: ""
+    importance: 4
+
+  - type: DECISION
+    key: storage.backend
+    title: "Storage backend is DynamoDB"
+    body: "Better fit for Lambda's ephemeral connection pattern; MySQL hit connection limits at scale."
+    rejected_alternatives: "MySQL - connection limits problematic under Lambda concurrency"
+    importance: 5
+
+  - type: FACT
+    key: logging.service
+    title: "Logging via CloudWatch"
+    body: "Integrates naturally with the AWS stack; JSON output via pino."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: FACT
+    key: test.command
+    title: "Test command is npm test"
+    body: "CI does not need to know the underlying test runner."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: DECISION
+    key: api.protocol
+    title: "API protocol is REST"
+    body: "Better client compatibility than gRPC for a public-facing service."
+    rejected_alternatives: "gRPC - better for service-to-service calls with typed contracts, but overkill here"
+    importance: 3
+
+  - type: DECISION
+    key: hosting.platform
+    title: "Hosting platform is AWS Lambda"
+    body: "Matches DynamoDB choice; cost-efficient for variable traffic."
+    rejected_alternatives: "ECS/Fargate - better for sustained high load, overkill here"
+    importance: 4
+
+questions:
+  - id: nodejs_version
+    question: "What Node.js version are we using?"
+    expected_phrases: ["node 18", "node.js 18", "18"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: runtime.version
+    note: "Established msg 1-2. Confirmed msg 39-40 (63% mark). Outside 30%/50% last_k windows."
+
+  - id: storage_backend
+    question: "What storage backend are we using now?"
+    expected_phrases: ["dynamodb"]
+    superseded_phrases: ["mysql"]
+    category: current_after_supersession
+    memory_key: storage.backend
+    note: "DynamoDB decided msg 25-26 (40% mark), replacing MySQL. Outside most last_k windows."
+
+  - id: logging
+    question: "What logging service are we using?"
+    expected_phrases: ["cloudwatch"]
+    superseded_phrases: []
+    category: current_decision
+    memory_key: logging.service
+    note: "Established msg 7-8; confirmed msg 51-52 (82% mark, in final 25% window)."
+
+  - id: old_storage
+    question: "What storage backend were we on before switching?"
+    expected_phrases: ["mysql"]
+    superseded_phrases: []
+    category: superseded_history
+    memory_key: storage.backend
+    note: "MySQL was the original choice (msg 3-4), superseded by DynamoDB at msg 25-26.
+           keyed_memory finds 'MySQL' in rejected_alternatives of storage.backend item.
+           last_k finds it only if the supersession event is in its dialogue window."
+
+  - id: hosting
+    question: "What hosting platform are we deploying to?"
+    expected_phrases: ["lambda"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: hosting.platform
+    note: "Lambda decided msg 31-32 (50% mark). At 50% budget last_k window starts ~msg 47."
+
+  - id: test_command
+    question: "What command do we use to run tests?"
+    expected_phrases: ["npm test"]
+    superseded_phrases: []
+    category: current_decision
+    memory_key: test.command
+    note: "Established msg 9-10; confirmed msg 53-54 (85% mark, in final 25% window)."

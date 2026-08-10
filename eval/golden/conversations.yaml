@@ -1,0 +1,103 @@
+# Three conversations for golden extraction fixtures.
+#
+# Each exercises a DIFFERENT durable-memory behaviour. They are deliberately not
+# three variations of the datastore example -- an extractor can be good at
+# revising a decision and bad at recognising that a restated preference is the
+# same preference, and a fixture set that only tests the first would not notice.
+#
+# `expectations` are semantic and stable across harmless wording changes. The
+# recorded JSON fixture holds the model's literal output, so a real behaviour
+# change still shows up as a diff.
+#
+# `extract_after` lists message indices (1-based) at which an extraction runs.
+# Keeping these explicit means the recording cost is knowable in advance.
+
+- id: a_decision_supersession
+  title: A decision is revised; the slot must be reused, not re-minted
+  # The second extraction must land on the SAME key as the first. If it invents
+  # database.choice / db.primary / chosen_database, supersession never fires and
+  # two contradictory rows both stay ACTIVE with nothing raised.
+  extract_after: [6, 12]
+  expectations:
+    - after: 6
+      min_items: 1
+      slots:
+        - name: datastore
+          evidence: [mongo, mongodb, datastore, database, postgres, postgresql, store]
+          must_be_type: [DECISION, FACT]
+    - after: 12
+      reuses_slot: datastore          # same key as the extraction at 6
+      active_value_matches: postgres  # title/body of the ACTIVE item
+      rejected_mentions: mongo        # the old value survives as an alternative
+  messages:
+    - [user, "We're starting the storage layer. I want to use MongoDB as the primary datastore -- the schema is still moving and flexible documents will hurt less than migrations right now."]
+    - [assistant, "Understood. MongoDB as primary datastore, chosen for schema flexibility during early development."]
+    - [user, "Right. Also, don't bother with an ORM, we'll write SQL or driver calls directly."]
+    - [assistant, "Noted -- no ORM, direct driver or SQL calls."]
+    - [user, "What's a reasonable way to structure the test suite for this?"]
+    - [assistant, "Start with storage-layer round-trip tests, then a thin layer over the query helpers."]
+    - [user, "I've been writing the query code and it's almost all joins across projects, conversations and messages. Documents are fighting me."]
+    - [assistant, "That's a strong signal the data is relational rather than document-shaped."]
+    - [user, "Agreed. Change of plan: PostgreSQL is the primary datastore. MongoDB's schema churn during prototyping made migrations painful and the queries are joins anyway."]
+    - [assistant, "Switched. PostgreSQL is now the primary datastore, with MongoDB rejected for schema churn."]
+    - [user, "Keep the no-ORM rule though. Still writing SQL by hand."]
+    - [assistant, "Understood, the no-ORM constraint stands."]
+
+- id: b_preference_restated
+  title: A preference is restated in different words; it is one slot, not two
+  # The trap: the second statement never repeats the first one's phrasing. An
+  # extractor that keys on surface wording mints a second preference slot and
+  # the packet then carries two overlapping instructions.
+  extract_after: [4, 10]
+  expectations:
+    - after: 4
+      min_items: 1
+      slots:
+        - name: response_style
+          evidence: [concise, brief, short, terse, verbose, length, explanation, preamble]
+          must_be_type: [PREFERENCE, CONSTRAINT]
+    - after: 10
+      reuses_slot: response_style
+  messages:
+    - [user, "One thing before we start: I prefer concise explanations. Don't pad answers."]
+    - [assistant, "Understood -- concise answers."]
+    - [user, "How does the packet builder decide what to include?"]
+    - [assistant, "It splits a token budget across sections and fills each in priority order."]
+    - [user, "Good. What about the coverage line, what's it for?"]
+    - [assistant, "It tells the model what was omitted, so it asks rather than assuming its context is complete."]
+    - [user, "Makes sense."]
+    - [assistant, "Anything else on the builder?"]
+    - [user, "Yes -- and please stop opening replies with a summary of my question. Get straight to the answer, no preamble."]
+    - [assistant, "Noted, no restatement or preamble."]
+
+- id: c_question_then_resolution
+  title: An open question is raised, then answered by a later decision
+  # Exercises the OPEN_QUESTION -> RESOLVED path and resolves_key, which the
+  # other two fixtures never touch. Resolution is not revision: the answer must
+  # not overwrite the question in its own slot.
+  extract_after: [4, 12]
+  expectations:
+    - after: 4
+      min_items: 1
+      slots:
+        - name: deploy_target
+          evidence: [deploy, deployment, host, hosting, target, platform, ship]
+          must_be_type: [OPEN_QUESTION, TASK]
+    - after: 12
+      slots:
+        - name: deploy_target
+          evidence: [deploy, deployment, host, hosting, target, platform, fly, render]
+      expect_resolution: true
+  messages:
+    - [user, "Open question I don't want to lose: where does this actually get deployed? I have no answer yet."]
+    - [assistant, "Recorded as open -- deployment target undecided."]
+    - [user, "Meanwhile, the UI is Streamlit. In-process, no API layer needed."]
+    - [assistant, "Noted. Streamlit for the UI."]
+    - [user, "Does Streamlit change the deployment picture at all?"]
+    - [assistant, "It needs a long-running process rather than a serverless function, so that narrows the options."]
+    - [user, "What about cost, roughly?"]
+    - [assistant, "For a single always-on small instance, most platforms land in a similar range."]
+    - [user, "Fine. Let's also add a task: I still need to write the README before mid-September."]
+    - [assistant, "Task recorded -- README before mid-September."]
+    - [user, "Back to deployment: decision made. We deploy on Fly.io, because it runs the long-lived Streamlit process without a container rewrite."]
+    - [assistant, "Deployment target decided: Fly.io. That closes the open question."]

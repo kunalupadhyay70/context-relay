@@ -1,0 +1,133 @@
+# Ground truth for held-out fixture A — Software project architecture
+#
+# Fixture: experiments/heldout_a_arch.yaml (64 messages, 1282 estimated tokens)
+#
+# Budget policy: relative to total fixture size (pre-computed before measurement).
+#   T = 1282 estimated tokens
+#   budget_30 = round(T * 0.30) = 385
+#   budget_50 = round(T * 0.50) = 641
+#   budget_70 = round(T * 0.70) = 897
+#
+# Categories describe the PRIMARY evidence location, not budget-dependent behavior:
+#   current_decision  — primary evidence in final ~25% of conversation (msgs 49-64)
+#   long_range_fact   — primary evidence in first ~50% of conversation (msgs 1-32)
+#   supersession      — a value that replaced an earlier value at the same key
+#
+# Supersession: Redis cache (proposed msg 7-8) → no cache for MVP (msg 33-34)
+# Distractors in conversation: GraphQL (msgs 13-16), Celery (msgs 21-24), Docker (msgs 29-30)
+#
+# THIS FILE WAS WRITTEN BEFORE RUNNING ANY BENCHMARK.
+# Do not revise expected_phrases based on benchmark results.
+
+budgets:
+  "30pct": 385
+  "50pct": 641
+  "70pct": 897
+
+# Memory items a correct extractor would produce from the full 64-message conversation.
+memory_items:
+  - type: DECISION
+    key: api.framework
+    title: "API framework is FastAPI"
+    body: "Chosen for automatic validation, generated docs, and async support."
+    rejected_alternatives: ""
+    importance: 4
+
+  - type: DECISION
+    key: auth.strategy
+    title: "Authentication uses JWT tokens"
+    body: "Stateless; no server-side session table required."
+    rejected_alternatives: ""
+    importance: 4
+
+  - type: FACT
+    key: python.version
+    title: "Target Python 3.11 or later"
+    body: "For pattern matching and updated typing syntax."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: DECISION
+    key: database.primary
+    title: "Primary database is PostgreSQL"
+    body: "Task and user tables are clearly relational."
+    rejected_alternatives: ""
+    importance: 5
+
+  - type: DECISION
+    key: cache.decision
+    title: "No caching layer in the MVP"
+    body: "Premature optimization for ten internal users; Redis plan dropped."
+    rejected_alternatives: "Redis - dropped as premature for MVP scale"
+    importance: 3
+
+  - type: DECISION
+    key: api.versioning
+    title: "API versioning via URL prefix /v1"
+    body: "Visible in logs and curl output; safer default than header versioning."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: PREFERENCE
+    key: response.style
+    title: "Use numbered lists for multi-step answers"
+    body: "Revised from unstructured prose; numbers help scan ordered steps."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: DECISION
+    key: test.framework
+    title: "Test framework is pytest"
+    body: "Fixture system handles setup and teardown cleanly."
+    rejected_alternatives: ""
+    importance: 3
+
+# Evaluation questions locked before measurement.
+questions:
+  - id: api_framework
+    question: "What API framework are we using?"
+    expected_phrases: ["fastapi"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: api.framework
+    note: "Primary evidence msg 1-2; confirmation at msg 41-42 ('still FastAPI')."
+
+  - id: auth_strategy
+    question: "What authentication strategy did we choose?"
+    expected_phrases: ["jwt"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: auth.strategy
+    note: "Decided msg 3-4. Only mention of JWT by name."
+
+  - id: database
+    question: "What database are we using?"
+    expected_phrases: ["postgresql"]
+    superseded_phrases: []
+    category: current_decision
+    memory_key: database.primary
+    note: "Decided msg 11-12; confirmed again msg 55-56 (final 25% of conversation)."
+
+  - id: cache_decision
+    question: "What is the caching decision for the MVP?"
+    expected_phrases: ["no cache", "no caching"]
+    superseded_phrases: ["redis"]
+    category: current_after_supersession
+    memory_key: cache.decision
+    note: "Redis proposed msg 7-8; cancelled msg 33-34. Expected phrase: 'no cache for the MVP'."
+
+  - id: python_version
+    question: "What Python version are we targeting?"
+    expected_phrases: ["3.11"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: python.version
+    note: "Decided msg 5-6. Only occurrence of '3.11' in the conversation."
+
+  - id: api_versioning
+    question: "How is the API versioned?"
+    expected_phrases: ["/v1"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: api.versioning
+    note: "Decided msg 27-28. '/v1' phrase appears in user and assistant turns there."

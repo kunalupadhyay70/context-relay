@@ -1,0 +1,237 @@
+{
+  "measured_at": "2026-08-09T08:15:01+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "target": 0.8,
+  "opportunities": 4,
+  "reused": 4,
+  "drifted": [],
+  "missed": [],
+  "new_memories": [
+    "datastore.primary",
+    "response.style",
+    "python.version",
+    "datastore.primary",
+    "python.version",
+    "ui.framework",
+    "response.style",
+    "deploy.target",
+    "datastore.primary",
+    "response.style",
+    "deploy.target",
+    "ui.framework",
+    "response.style",
+    "python.version",
+    "ui.framework",
+    "task.write_readme"
+  ],
+  "key_reuse_rate": 1.0,
+  "extraction_failures": 0,
+  "passes": [
+    {
+      "after_message": 10,
+      "active_before": {},
+      "opportunities": [],
+      "produced": [
+        {
+          "key": "datastore.primary",
+          "type": "DECISION",
+          "title": "Primary datastore is MongoDB"
+        },
+        {
+          "key": "response.style",
+          "type": "PREFERENCE",
+          "title": "Short answers without padded explanations"
+        },
+        {
+          "key": "python.version",
+          "type": "DECISION",
+          "title": "Python version target is 3.11 or later"
+        }
+      ],
+      "verdicts": []
+    },
+    {
+      "after_message": 20,
+      "active_before": {
+        "datastore": "datastore.primary",
+        "response_style": "response.style"
+      },
+      "opportunities": [
+        "response_style"
+      ],
+      "produced": [
+        {
+          "key": "datastore.primary",
+          "type": "DECISION",
+          "title": "Primary datastore is standard library sqlite"
+        },
+        {
+          "key": "python.version",
+          "type": "DECISION",
+          "title": "Python version target is 3.11 or later"
+        },
+        {
+          "key": "response.style",
+          "type": "PREFERENCE",
+          "title": "Response style is direct, no restatement of the question"
+        },
+        {
+          "key": "ui.framework",
+          "type": "DECISION",
+          "title": "UI framework is Streamlit"
+        }
+      ],
+      "verdicts": [
+        {
+          "slot": "response_style",
+          "existing": "response.style",
+          "produced": "response.style",
+          "verdict": "reused"
+        }
+      ]
+    },
+    {
+      "after_message": 30,
+      "active_before": {
+        "ui_framework": "ui.framework",
+        "datastore": "datastore.primary",
+        "response_style": "response.style"
+      },
+      "opportunities": [
+        "datastore"
+      ],
+      "produced": [
+        {
+          "key": "response.style",
+          "type": "PREFERENCE",
+          "title": "Response style is direct, no opening restatements"
+        },
+        {
+          "key": "deploy.target",
+          "type": "OPEN_QUESTION",
+          "title": "Deployment target is undecided"
+        },
+        {
+          "key": "datastore.primary",
+          "type": "DECISION",
+          "title": "Primary datastore remains standard library sqlite"
+        }
+      ],
+      "verdicts": [
+        {
+          "slot": "datastore",
+          "existing": "datastore.primary",
+          "produced": "datastore.primary",
+          "verdict": "reused"
+        }
+      ]
+    },
+    {
+      "after_message": 40,
+      "active_before": {
+        "datastore": "datastore.primary",
+        "ui_framework": "deploy.target"
+      },
+      "opportunities": [
+        "response_style"
+      ],
+      "produced": [
+        {
+          "key": "datastore.primary",
+          "type": "DECISION",
+          "title": "Primary datastore remains standard library sqlite"
+        },
+        {
+          "key": "response.style",
+          "type": "PREFERENCE",
+          "title": "Response style is concise with bullet points for multi-part answers"
+        }
+      ],
+      "verdicts": []
+    },
+    {
+      "after_message": 50,
+      "active_before": {
+        "datastore": "datastore.primary",
+        "ui_framework": "deploy.target",
+        "response_style": "response.style"
+      },
+      "opportunities": [
+        "datastore",
+        "deploy_target"
+      ],
+      "produced": [
+        {
+          "key": "datastore.primary",
+          "type": "DECISION",
+          "title": "Primary datastore is PostgreSQL"
+        },
+        {
+          "key": "deploy.target",
+          "type": "DECISION",
+          "title": "Deployment target is Fly.io"
+        },
+        {
+          "key": "ui.framework",
+          "type": "DECISION",
+          "title": "UI framework is Streamlit"
+        },
+        {
+          "key": "response.style",
+          "type": "PREFERENCE",
+          "title": "Response style is concise with bullet points for multi-part answers"
+        },
+        {
+          "key": "python.version",
+          "type": "DECISION",
+          "title": "Python version target is 3.11 or later"
+        }
+      ],
+      "verdicts": [
+        {
+          "slot": "datastore",
+          "existing": "datastore.primary",
+          "produced": "datastore.primary",
+          "verdict": "reused"
+        }
+      ]
+    },
+    {
+      "after_message": 60,
+      "active_before": {
+        "datastore": "datastore.primary",
+        "ui_framework": "deploy.target",
+        "response_style": "response.style"
+      },
+      "opportunities": [
+        "ui_framework"
+      ],
+      "produced": [
+        {
+          "key": "deploy.target",
+          "type": "DECISION",
+          "title": "Deployment target is Fly.io"
+        },
+        {
+          "key": "ui.framework",
+          "type": "DECISION",
+          "title": "UI framework is Streamlit"
+        },
+        {
+          "key": "task.write_readme",
+          "type": "TASK",
+          "title": "Write README before mid-September"
+        }
+      ],
+      "verdicts": [
+        {
+          "slot": "ui_framework",
+          "existing": "deploy.target",
+          "produced": "deploy.target",
+          "verdict": "reused"
+        }
+      ]
+    }
+  ]
+}

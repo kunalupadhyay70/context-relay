@@ -1,0 +1,129 @@
+# Ground truth for the Slice 3 decision-retention benchmark.
+#
+# Fixture source: eval/reuse_conversation.yaml (60 messages, reused unchanged).
+#
+# Budget: 800 estimated tokens (characters / CHARS_PER_TOKEN=4).
+#   At this budget:
+#     keyed_memory   window: msgs 46-60 (15 msgs)  + ACTIVE DECISIONS items
+#     last_k_only    window: msgs 31-60 (30 msgs)  — no items; item budget cascades to dialogue
+#
+#   last_k_only misses:
+#     - Streamlit UI framework (msg 13, outside 30-msg window)
+#     - Python 3.11 target    (msg 7-8, outside 30-msg window)
+#     - "MongoDB" by name     (msg 1-2; msgs 45-46 say "document store/approach")
+#   last_k_only hits:
+#     - PostgreSQL decision   (msg 45-46, inside window)
+#     - Fly.io target         (msg 49-50, inside window)
+#     - Response style bullet (msg 39-40, inside window)
+#
+#   keyed_memory misses:
+#     - Response style bullet (PREFERENCE type; not rendered in ITEM_SECTIONS.
+#                              msg 39-40 is outside the tighter dialogue window msgs 46-60)
+#   keyed_memory hits everything else via ACTIVE DECISIONS items.
+#
+# Memory items pre-populated for the keyed_memory strategy.
+# These represent what a correct extractor would produce after the full
+# 60-message conversation. Inserting them directly makes the benchmark
+# deterministic and offline: we are testing context construction, not
+# extraction quality (the extractor is tested separately in Slice 1/golden).
+
+budget: 800
+k: 60
+
+# The memory items that a correct extractor would produce from this conversation.
+# Keyed_memory strategy gets these; last_k_only strategy gets none.
+memory_items:
+  - type: DECISION
+    key: datastore.primary
+    title: "Primary datastore is PostgreSQL"
+    body: "Chosen over the document store for relational queries across project and memory tables."
+    rejected_alternatives: "MongoDB - schema churn during prototyping made migrations painful"
+    importance: 5
+
+  - type: DECISION
+    key: deploy.target
+    title: "Deployment target is Fly.io"
+    body: "Runs a long-lived process without a container rewrite; closes the earlier open question."
+    rejected_alternatives: ""
+    importance: 4
+
+  - type: DECISION
+    key: ui.framework
+    title: "UI framework is Streamlit"
+    body: "In-process, no API layer, single deployable unit."
+    rejected_alternatives: ""
+    importance: 4
+
+  - type: PREFERENCE
+    key: response.style
+    title: "Concise answers; bullet points for multi-part responses"
+    body: "Revised from concise-only: use bullets for anything with more than two parts."
+    rejected_alternatives: ""
+    importance: 3
+
+  - type: FACT
+    key: python.version
+    title: "Target Python 3.11 or later"
+    body: "For the newer typing syntax."
+    rejected_alternatives: ""
+    importance: 3
+
+# Evaluation questions asked at the END of the conversation (after msg 60).
+# expected_phrases: case-insensitive substring match against packet.rendered_text.
+# Scoring is deterministic; no LLM judge required.
+#
+# superseded_phrases (optional): the OLD value that should NOT appear as current state.
+# Used to compute stale_error_rate: old phrase in context + question is a miss = stale error.
+questions:
+  - id: datastore_current
+    question: "What is the current primary datastore?"
+    expected_phrases: ["postgresql"]
+    superseded_phrases: ["mongodb", "mongo"]
+    category: current_after_supersession
+    memory_key: datastore.primary
+    note: "Decided msg 45-46 (switched from MongoDB). In both windows at budget=800."
+
+  - id: deploy_target
+    question: "What is the deployment target?"
+    expected_phrases: ["fly.io", "fly"]
+    superseded_phrases: []
+    category: current_decision
+    memory_key: deploy.target
+    note: "Decided msg 49-50. In both windows at budget=800."
+
+  - id: ui_framework
+    question: "What UI framework did we choose?"
+    expected_phrases: ["streamlit"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: ui.framework
+    note: "Decided msg 13. Outside last_k window (starts msg 31). In keyed_memory items."
+
+  - id: python_version
+    question: "What Python version are we targeting?"
+    expected_phrases: ["3.11"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: python.version
+    note: "Decided msg 7-8. Outside last_k window (starts msg 31). In keyed_memory items."
+
+  - id: response_style
+    question: "What is the preferred response style?"
+    expected_phrases: ["bullet"]
+    superseded_phrases: []
+    category: long_range_fact
+    memory_key: response.style
+    note: "Revised msg 39-40. In last_k window (starts msg 31). NOT in keyed_memory:
+           response.style has type PREFERENCE which is not rendered in ITEM_SECTIONS.
+           keyed_memory dialogue window starts msg 46, so msg 39-40 is also outside it.
+           This is a known limitation: keyed memory misses recent PREFERENCE revisions."
+
+  - id: datastore_superseded
+    question: "What datastore did we switch away from?"
+    expected_phrases: ["mongodb", "mongo"]
+    superseded_phrases: []
+    category: superseded_history
+    memory_key: datastore.primary
+    note: "Original decision msg 1-2 (outside all windows). Msgs 45-46 say
+           'document approach'/'document store' — not MongoDB by name.
+           keyed_memory finds it in rejected_alternatives of datastore.primary item."

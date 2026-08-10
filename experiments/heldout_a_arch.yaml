@@ -1,0 +1,92 @@
+# Held-out fixture A — Software project architecture
+#
+# Domain: Building a REST API for a task-management service.
+# Messages: 60
+# This fixture was written before any benchmark was run on it.
+# Ground truth is in experiments/gt_heldout_a.yaml.
+#
+# Design:
+#   Msgs  1-20  establish early decisions (framework, auth, Python, database, tests)
+#   Msgs 21-40  distractor discussion + supersession (cache decision) + open question answered
+#   Msgs 41-60  filler + confirmations (FastAPI still chosen, PostgreSQL still chosen)
+#
+# Supersession: Redis cache (proposed) → no-cache for MVP (cancelled)
+# Distractors: GraphQL, Celery, Docker
+# Confirmations: FastAPI unchanged (msg 41-42), PostgreSQL unchanged (msg 55-56)
+
+messages:
+  # --- 1-10: API framework, auth, Python version, initial cache mention -------
+  - [user, "Starting the task-management API. I'm leaning toward FastAPI because of the automatic validation and generated docs."]
+  - [assistant, "Recorded: FastAPI as the API framework. Good fit for typed schemas and async endpoints."]
+  - [user, "Auth — should I roll my own or use something standard?"]
+  - [assistant, "Use JWT tokens. Stateless, no server-side session table, and the libraries are mature."]
+  - [user, "JWT it is. What about Python version?"]
+  - [assistant, "3.11 or later. Pattern matching and the updated typing syntax are worth it."]
+  - [user, "Makes sense. I was thinking about adding a Redis layer for response caching right from the start."]
+  - [assistant, "Noted: Redis cache planned for response caching."]
+  - [user, "And for tests — pytest with fixtures, or something else?"]
+  - [assistant, "pytest is the right call. The fixture system handles setup/teardown cleanly."]
+
+  # --- 11-20: database, brief GraphQL distractor, api versioning open question -
+  - [user, "For the database I'm going with PostgreSQL. The task and user tables are clearly relational."]
+  - [assistant, "Recorded: PostgreSQL as the database."]
+  - [user, "Someone on my team keeps pushing for GraphQL. Worth considering?"]
+  - [assistant, "Only if clients need highly variable projections. For a task API with defined operations, REST is simpler."]
+  - [user, "Staying with REST then."]
+  - [assistant, "Confirmed, REST."]
+  - [user, "One thing I haven't decided: how to handle API versioning."]
+  - [assistant, "Recorded as open — API versioning strategy undecided."]
+  - [user, "Any tradeoffs between URL prefix versus header?"]
+  - [assistant, "URL prefix is visible in logs and curl output. Header versioning hides it. URL prefix is the safer default."]
+
+  # --- 21-30: Celery distractor, PostgreSQL restated, answering versioning ----
+  - [user, "Do I need Celery for background jobs?"]
+  - [assistant, "Not yet. For a single async worker, FastAPI's background tasks are enough. Add Celery when you have multi-queue or retry requirements."]
+  - [user, "Good. I'm not going to add Celery now."]
+  - [assistant, "Confirmed: no Celery in this iteration."]
+  - [user, "Just confirming -- we are still using PostgreSQL, nothing changed on the database choice."]
+  - [assistant, "Confirmed, no change to the database decision."]
+  - [user, "Let's settle the versioning question. I'll go with URL prefix — /v1 for everything."]
+  - [assistant, "Recorded: API versioning via URL prefix /v1. That closes the open question."]
+  - [user, "Should I Dockerize from day one?"]
+  - [assistant, "It helps with parity between dev and prod, but it is not required to start. It can be added later without changing the API."]
+
+  # --- 31-40: cache supersession, filler ----------------------------------------
+  - [user, "I've been thinking more about the Redis cache. For an MVP with ten internal users, it is probably premature optimization."]
+  - [assistant, "That is a reasonable reassessment."]
+  - [user, "Let's cancel the Redis cache for now. No caching layer in the MVP."]
+  - [assistant, "Updated: no cache for the MVP. The earlier Redis plan is dropped."]
+  - [user, "How do I handle pagination?"]
+  - [assistant, "Cursor-based pagination scales better than offset for long lists. Return a next_cursor field in the response."]
+  - [user, "What status codes should the API return for validation errors?"]
+  - [assistant, "422 Unprocessable Entity. FastAPI returns this automatically for Pydantic validation failures."]
+  - [user, "Actually, revise how you write to me. Use numbered lists when there are multiple steps."]
+  - [assistant, "Understood: numbered lists for multi-step answers."]
+
+  # --- 41-50: FastAPI confirmation, auth detail, test detail --------------------
+  - [user, "For the record, the framework choice has not moved — still FastAPI, we are not reconsidering."]
+  - [assistant, "Confirmed, no change to the framework decision."]
+  - [user, "Should JWT tokens have an expiry?"]
+  - [assistant, "Yes. Short-lived access tokens (15 minutes) plus longer-lived refresh tokens. The access token is the one passed in headers."]
+  - [user, "For pytest, what fixtures should I set up first?"]
+  - [assistant, "A test database fixture that creates a fresh schema per test and tears it down after. Everything else extends that."]
+  - [user, "Does FastAPI have built-in test client support?"]
+  - [assistant, "Yes. TestClient wraps httpx and handles startup and shutdown events. Use it instead of spinning up a real server."]
+  - [user, "How should I structure error responses?"]
+  - [assistant, "A consistent envelope: { 'error': { 'code': '...', 'message': '...' } }. Include a machine-readable code field so clients can branch on it."]
+
+  # --- 51-60: filler + PostgreSQL confirmation ----------------------------------
+  - [user, "One more question on pagination — should the cursor be opaque?"]
+  - [assistant, "Yes. Base64-encode the underlying sort key. Clients should treat it as an opaque token, not parse it."]
+  - [user, "How do I test JWT validation without mocking the whole auth flow?"]
+  - [assistant, "Sign tokens with a test secret in the fixture. Inject them directly into Authorization headers. No mock needed."]
+  - [user, "Can I reuse the same database fixture across test modules?"]
+  - [assistant, "Yes, scope it to session in pytest. One schema creation per test run instead of per test."]
+  - [user, "Just to confirm — database is still PostgreSQL, nothing changed."]
+  - [assistant, "Confirmed, PostgreSQL unchanged."]
+  - [user, "Add this to my list: write the OpenAPI spec before the end of the sprint."]
+  - [assistant, "Task recorded: OpenAPI spec before end of sprint."]
+  - [user, "What should the health endpoint return?"]
+  - [assistant, "A JSON object with status, version, and uptime. Keep it lightweight — it gets called by load balancers on every cycle."]
+  - [user, "Thanks, that covers it for today."]
+  - [assistant, "Good. Main decisions are locked in. Let me know when you are ready for the next piece."]

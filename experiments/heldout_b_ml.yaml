@@ -1,0 +1,88 @@
+# Held-out fixture B — ML experiment planning
+#
+# Domain: Planning a text classification experiment for a sentiment analysis task.
+# Messages: 56
+# This fixture was written before any benchmark was run on it.
+# Ground truth is in experiments/gt_heldout_b.yaml.
+#
+# Design:
+#   Msgs  1-18  establish early decisions (dataset, initial model, eval metric, split, batch)
+#   Msgs 19-28  distractors + supersession (DistilBERT → BERT-base)
+#   Msgs 29-56  filler + confirmations (AG News confirmed, macro F1 confirmed)
+#
+# Supersession: DistilBERT (initial model choice) → BERT-base (better validation performance)
+# Distractors: GPT-2, T5, accuracy metric (considered and rejected), RoBERTa (mentioned but not chosen)
+# Confirmations: AG News unchanged (msg 41-42), macro F1 confirmed (msg 49-50)
+
+messages:
+  # --- 1-10: dataset, initial model, eval metric --------------------------------
+  - [user, "Setting up the text classification experiment. Dataset is AG News — four classes, 120k training samples."]
+  - [assistant, "Recorded: AG News as the dataset."]
+  - [user, "For the model, I was thinking DistilBERT. It is faster to fine-tune than BERT and should be accurate enough."]
+  - [assistant, "Recorded: DistilBERT as the initial model family."]
+  - [user, "What evaluation metric should I use? Accuracy feels too coarse."]
+  - [assistant, "Use macro-averaged F1. It treats each class equally regardless of support, which matters when class sizes differ."]
+  - [user, "Macro F1 it is."]
+  - [assistant, "Recorded: macro F1 as the evaluation metric."]
+  - [user, "What about train/validation/test split?"]
+  - [assistant, "80/10/10 is the standard. Keep the test set locked until the final evaluation."]
+
+  # --- 11-20: split, batch size, GPT-2 distractor, T5 distractor ---------------
+  - [user, "80/10/10 then. What batch size?"]
+  - [assistant, "32 is a safe default for BERT-class models on a single GPU. You can go to 16 if you hit OOM."]
+  - [user, "Batch size 32. Could I use GPT-2 for this instead of a BERT-class model?"]
+  - [assistant, "GPT-2 is a generative model — you would need a classification head and careful fine-tuning. For a standard classification task, BERT-class models are the conventional choice."]
+  - [user, "No, staying with BERT-class. What about T5?"]
+  - [assistant, "T5 is a seq2seq model. It works for text classification but the setup overhead is higher. For four-class classification, a standard encoder is cleaner."]
+  - [user, "Sticking with DistilBERT for now. What optimizer?"]
+  - [assistant, "AdamW with weight decay 0.01. It is the standard for fine-tuning transformers."]
+  - [user, "Weight decay matters here?"]
+  - [assistant, "Yes. Without it BERT-class models tend to overfit quickly on smaller fine-tuning sets."]
+
+  # --- 21-30: model supersession, accuracy metric distractor --------------------
+  - [user, "I ran validation with DistilBERT. Macro F1 is at 88 but I know BERT-base gets 91 on this benchmark. Worth the extra compute?"]
+  - [assistant, "3 points macro F1 is a meaningful gap. If you have the GPU time, switch to BERT-base."]
+  - [user, "Switching. The model family is now BERT-base, not DistilBERT."]
+  - [assistant, "Updated: model family is BERT-base. DistilBERT is dropped."]
+  - [user, "Should I also report accuracy alongside macro F1?"]
+  - [assistant, "You can report it as a secondary metric, but macro F1 stays the primary. Accuracy hides per-class failure when one class dominates."]
+  - [user, "Macro F1 is still the primary metric. Accuracy is a supplementary number only."]
+  - [assistant, "Confirmed."]
+  - [user, "Is RoBERTa worth considering?"]
+  - [assistant, "RoBERTa typically outperforms BERT-base on most benchmarks, but BERT-base is already a well-understood baseline. Add RoBERTa as a second run if time allows — it is not the primary model."]
+
+  # --- 31-40: optimizer detail, training setup, AdamW confirmed -----------------
+  - [user, "For AdamW, what learning rate?"]
+  - [assistant, "2e-5 to 5e-5 is the typical fine-tuning range. Start with 2e-5."]
+  - [user, "And how many epochs?"]
+  - [assistant, "Three epochs is the standard for BERT-class fine-tuning. More than five and you usually overfit."]
+  - [user, "So three epochs, 2e-5 lr, AdamW with 0.01 weight decay."]
+  - [assistant, "Confirmed."]
+  - [user, "Do I need a warmup schedule?"]
+  - [assistant, "A linear warmup over the first 10% of steps helps avoid early instability. Hugging Face's get_linear_schedule_with_warmup implements this."]
+  - [user, "How should I checkpoint?"]
+  - [assistant, "Save the model at the epoch with the best validation macro F1. That is the checkpoint you use for the test evaluation."]
+  - [user, "Best-of-epoch checkpoint based on validation macro F1."]
+  - [assistant, "Correct."]
+
+  # --- 41-50: AG News and macro F1 confirmations, filler -----------------------
+  - [user, "Confirming -- dataset is still AG News, nothing changed."]
+  - [assistant, "Confirmed, AG News unchanged."]
+  - [user, "How do I handle the tokenization?"]
+  - [assistant, "Use the tokenizer matching your model checkpoint. For BERT-base, that is bert-base-uncased. Truncate at 512 tokens."]
+  - [user, "What metric do I optimize during training?"]
+  - [assistant, "Validation loss for early stopping. Macro F1 for model selection."]
+  - [user, "Confirming that macro F1 is still the primary evaluation metric."]
+  - [assistant, "Confirmed, macro F1 is the primary metric."]
+  - [user, "How do I avoid data leakage?"]
+  - [assistant, "Fit any preprocessing transformers only on the training split. Apply the fitted transform to validation and test."]
+
+  # --- 51-56: filler ----------------------------------------------------------
+  - [user, "How do I log experiments?"]
+  - [assistant, "Use MLflow or Weights and Biases. Both track hyperparameters and metrics with minimal instrumentation."]
+  - [user, "Add to my list: set up experiment tracking before the first training run."]
+  - [assistant, "Task recorded: set up experiment tracking before first training run."]
+  - [user, "How many runs before I call a result final?"]
+  - [assistant, "At least three runs with different seeds. Report mean and standard deviation of macro F1."]
+  - [user, "Three seeds, report mean and std. That works for now."]
+  - [assistant, "Good summary. The experiment setup is in good shape."]

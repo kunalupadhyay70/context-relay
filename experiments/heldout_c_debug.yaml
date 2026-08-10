@@ -1,0 +1,90 @@
+# Held-out fixture C — Debugging / deployment project
+#
+# Domain: Migrating and stabilising a production Node.js API service.
+# Messages: 58
+# This fixture was written before any benchmark was run on it.
+# Ground truth is in experiments/gt_heldout_c.yaml.
+#
+# Design:
+#   Msgs  1-18  establish early decisions (Node version, initial storage, logging, test command, protocol)
+#   Msgs 19-28  distractors (gRPC, Redis caching) + supersession (MySQL → DynamoDB)
+#   Msgs 29-58  hosting decision, filler, confirmations
+#
+# Supersession: MySQL (initial storage) → DynamoDB (better serverless scaling)
+# Distractors: gRPC (mentioned but not adopted), Redis caching, ECS/Fargate
+# Confirmations: Node 18 unchanged (msg 39-40), CloudWatch unchanged (msg 51-52)
+
+messages:
+  # --- 1-10: Node version, initial storage, logging, test command --------------
+  - [user, "Working on the production Node.js service migration. We need to lock down the runtime version first. I'm going with Node 18."]
+  - [assistant, "Recorded: Node.js 18 as the runtime version."]
+  - [user, "For storage, we are currently on MySQL. Should work fine."]
+  - [assistant, "Recorded: MySQL as the storage backend."]
+  - [user, "What about logging? We need something that integrates with AWS."]
+  - [assistant, "CloudWatch Logs is the natural fit. The CloudWatch agent handles structured JSON logs with minimal setup."]
+  - [user, "CloudWatch then."]
+  - [assistant, "Recorded: CloudWatch for logging."]
+  - [user, "How should I run tests?"]
+  - [assistant, "npm test. Wire it to Jest or Mocha in package.json. Keep it as npm test so CI does not need to know the underlying runner."]
+
+  # --- 11-20: test command confirmed, API protocol, gRPC distractor ------------
+  - [user, "npm test works. API protocol — I was thinking REST, but someone mentioned gRPC."]
+  - [assistant, "gRPC is better when you have many service-to-service calls with typed contracts and you control both ends. For a public-facing service, REST has much better client compatibility."]
+  - [user, "Sticking with REST."]
+  - [assistant, "Recorded: REST as the API protocol."]
+  - [user, "Should I add a Redis cache in front of the database?"]
+  - [assistant, "Only if profiling shows the database is a bottleneck. Adding cache before measuring creates complexity without proof of need."]
+  - [user, "No Redis cache then. Not yet."]
+  - [assistant, "Confirmed: no Redis cache at this stage."]
+  - [user, "Any reason to upgrade to Node 20?"]
+  - [assistant, "Node 18 is LTS and stable. Node 20 is newer LTS but switching mid-project adds risk without clear benefit unless you need a specific 20-only feature."]
+
+  # --- 21-30: MySQL supersession, DynamoDB decision ----------------------------
+  - [user, "We have a scaling problem. MySQL needs connection pooling and schema migrations every time we add a field. We are deploying to Lambda."]
+  - [assistant, "Lambda and MySQL are a poor fit — connection limits hit hard at scale."]
+  - [user, "Exactly. Switching to DynamoDB. It handles Lambda's ephemeral connection pattern naturally."]
+  - [assistant, "Updated: storage backend is now DynamoDB. MySQL is dropped."]
+  - [user, "Does DynamoDB change the REST interface?"]
+  - [assistant, "No. The REST layer stays the same. DynamoDB only replaces the persistence layer."]
+  - [user, "Good. The test command is still npm test regardless of the storage change."]
+  - [assistant, "Confirmed, test command unchanged."]
+  - [user, "How do I test against DynamoDB locally?"]
+  - [assistant, "Use DynamoDB Local or the LocalStack emulator. Both run in Docker and implement the DynamoDB API."]
+
+  # --- 31-40: hosting decision, ECS distractor, Node confirmation ---------------
+  - [user, "For hosting, we are going with AWS Lambda. It matches the DynamoDB choice."]
+  - [assistant, "Recorded: AWS Lambda as the hosting platform."]
+  - [user, "Is ECS/Fargate worth considering instead?"]
+  - [assistant, "Fargate gives you more control over the runtime environment and no cold-start. Lambda is simpler and cheaper at low traffic. If you anticipate sustained high load, Fargate. For variable traffic, Lambda."]
+  - [user, "Lambda is fine for our traffic pattern. Sticking with it."]
+  - [assistant, "Confirmed: Lambda."]
+  - [user, "How do I handle environment variables in Lambda?"]
+  - [assistant, "Use Lambda environment variables for non-secret config. Store secrets in AWS Secrets Manager and fetch at cold start."]
+  - [user, "Node 18 is still the runtime — no change there."]
+  - [assistant, "Confirmed, Node 18 unchanged."]
+
+  # --- 41-50: CloudWatch config, logging format, filler -------------------------
+  - [user, "How should I structure CloudWatch log groups?"]
+  - [assistant, "One log group per Lambda function. Use structured JSON logs so CloudWatch Insights can query fields directly."]
+  - [user, "What fields should every log entry have?"]
+  - [assistant, "requestId, level, timestamp, service, and message at minimum. Add any business-context fields per request."]
+  - [user, "Should I use a logging library or console.log?"]
+  - [assistant, "A lightweight library like pino or winston gives you structured output and log levels. console.log works but you lose level filtering and structured fields."]
+  - [user, "Going with pino. It is fast and outputs JSON."]
+  - [assistant, "Good choice. pino's output is CloudWatch-friendly out of the box."]
+  - [user, "Is CloudWatch still the logging destination? We were briefly considering Datadog."]
+  - [assistant, "I have CloudWatch recorded. If you are switching to Datadog, say so and I will update it."]
+
+  # --- 51-58: CloudWatch confirmed, test command confirmed, filler --------------
+  - [user, "No, staying with CloudWatch. Nothing changed there."]
+  - [assistant, "Confirmed, CloudWatch unchanged."]
+  - [user, "How do I run integration tests for the Lambda handler locally?"]
+  - [assistant, "Invoke the handler directly in tests by importing and calling the handler function with a mock event. No Lambda runtime needed."]
+  - [user, "And in CI, still npm test?"]
+  - [assistant, "Confirmed: npm test in CI."]
+  - [user, "Add to the list: set up CloudWatch alarms for the error rate before going live."]
+  - [assistant, "Task recorded: set up CloudWatch alarms for error rate before go-live."]
+  - [user, "One more: how does DynamoDB handle transactions?"]
+  - [assistant, "TransactWriteItems for multi-item atomic writes, TransactGetItems for consistent reads. Both support up to 100 item operations per call."]
+  - [user, "Good. That should cover the edge cases."]
+  - [assistant, "Agreed. The main architecture is solid."]

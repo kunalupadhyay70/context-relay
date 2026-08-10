@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "anthropic>=0.40",
     "google-genai>=1.0",
+    "groq>=0.9",
     "streamlit>=1.40",
     "pyyaml>=6.0",
 ]

@@ -21,7 +21,7 @@ PROVIDER_PKG = ROOT / "providers"
 # Vendor and model-family names. Extend when an adapter is added.
 FORBIDDEN = [
     "anthropic", "claude", "google", "gemini", "genai",
-    "openai", "gpt", "tiktoken", "xai", "grok", "perplexity", "sonar",
+    "openai", "gpt", "tiktoken", "xai", "grok", "groq", "perplexity", "sonar",
 ]
 PATTERN = re.compile("|".join(rf"\b{re.escape(w)}\b" for w in FORBIDDEN), re.IGNORECASE)
 

@@ -24,6 +24,9 @@ MAX_OUTPUT = 4_096
 @register
 class MistralProvider:
     name = "mistral"
+    # mistral-small ignores complex structured instructions in the system role;
+    # embedding the system prompt into the user message fixes extraction output.
+    embed_system_in_user: bool = True
 
     def __init__(self, model: str | None = None, api_key: str | None = None):
         self.model = model or DEFAULT_MODEL

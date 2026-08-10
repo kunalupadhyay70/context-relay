@@ -60,7 +60,12 @@ class StagedProvider:
         self.calls = []
 
     def complete(self, messages, system=""):
-        window = messages[0]["content"]
+        content = messages[0]["content"]
+        # The extraction call now embeds system+user in a single message.
+        # Isolate the conversation window so keyword checks are not confused
+        # by examples in the instruction preamble.
+        marker = "Conversation window:"
+        window = content[content.index(marker):] if marker in content else content
         self.calls.append(window)
         if "PostgreSQL" in window:
             response = POSTGRES

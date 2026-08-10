@@ -273,7 +273,14 @@ def extract(
     active = store.active_items(conn, project_id)
     system, user = build_prompt(messages, active)
 
-    raw, _usage = provider.complete([{"role": "user", "content": user}], system=system)
+    # Some smaller models ignore complex structured instructions in the system
+    # role. When a provider declares embed_system_in_user=True, fold both
+    # prompts into one user message so the model sees them as a single task.
+    if getattr(provider, "embed_system_in_user", False):
+        content = f"{system}\n\n{user}" if system else user
+        raw, _usage = provider.complete([{"role": "user", "content": content}])
+    else:
+        raw, _usage = provider.complete([{"role": "user", "content": user}], system=system)
     items, resolves = to_items(parse(raw))
 
     known = store.existing_keys(conn, project_id)

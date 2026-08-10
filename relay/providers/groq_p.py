@@ -16,9 +16,11 @@ from ..models import Usage
 from . import register
 from .base import ProviderError, Turn, estimate_tokens, normalize
 
-DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
-CONTEXT_WINDOW = 128_000
-MAX_OUTPUT = 8_192
+DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")
+CONTEXT_WINDOW = 131_000
+# Free-plan TPM cap is 8 000. MAX_OUTPUT=8192 alone exceeds it once input tokens
+# are added. Default to 2048; override with GROQ_MAX_OUTPUT if on a paid plan.
+MAX_OUTPUT = int(os.environ.get("GROQ_MAX_OUTPUT", "2048"))
 
 
 @register

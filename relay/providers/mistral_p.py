@@ -37,7 +37,7 @@ class MistralProvider:
         if not self._api_key:
             return False
         try:
-            from mistralai import Mistral  # noqa: F401
+            from mistralai.client import Mistral  # noqa: F401
         except ImportError:
             return False
         return True
@@ -47,7 +47,7 @@ class MistralProvider:
             if not self._api_key:
                 raise ProviderError("MISTRAL_API_KEY is not set")
             try:
-                from mistralai import Mistral
+                from mistralai.client import Mistral
             except ImportError as e:
                 raise ProviderError("the `mistralai` package is not installed") from e
             try:

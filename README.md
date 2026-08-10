@@ -79,3 +79,4 @@ scripts/           slice0_demo.py
 ## The one design claim worth checking
 
 Vendor names appear only inside `relay/providers/`. `tests/test_no_provider_leakage.py` greps for them everywhere else and fails the build if one escapes. If that test ever needs weakening, the abstraction has failed and adding the fourth provider will hurt.
+# context-relay

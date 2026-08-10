@@ -13,6 +13,7 @@ import os
 import streamlit as st
 
 from relay import db, engine, providers
+from relay.auth import check_password, gate_configured
 from relay.context import builder
 from relay.memory import store
 from relay.models import Message, Packet
@@ -20,6 +21,29 @@ from relay.models import Message, Packet
 st.set_page_config(page_title="Context Relay", layout="wide")
 
 _PUBLIC = os.environ.get("RELAY_PUBLIC", "").lower() in ("1", "true", "yes")
+
+# --- password gate (public mode only) ---------------------------------------
+# Runs before the DB block so unauthenticated visitors never create a session.
+
+if _PUBLIC:
+    if not gate_configured():
+        st.title("ContextRelay")
+        st.error("Demo access is not configured.")
+        st.stop()
+    if not st.session_state.get("authenticated"):
+        st.title("ContextRelay")
+        st.caption("Persistent conversational state across LLM providers.")
+        st.info(
+            "This hosted demo is access-controlled because it can connect to real model APIs."
+        )
+        _entered = st.text_input("Demo password:", type="password", key="_gate_pw")
+        if st.button("Unlock Demo"):
+            if check_password(_entered):
+                st.session_state["authenticated"] = True
+                st.rerun()
+            else:
+                st.error("Incorrect demo password.")
+        st.stop()
 
 
 @st.cache_resource

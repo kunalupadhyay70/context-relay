@@ -16,7 +16,7 @@ from ..models import Usage
 from . import register
 from .base import ProviderError, Turn, estimate_tokens, normalize
 
-DEFAULT_MODEL = os.environ.get("GOOGLE_MODEL", "gemini-2.5-pro")
+DEFAULT_MODEL = os.environ.get("GOOGLE_MODEL", "gemini-3.5-flash-lite")
 CONTEXT_WINDOW = 1_000_000
 MAX_OUTPUT = 8_192
 

@@ -256,6 +256,10 @@ for row in db.get_messages(conn, conversation_id):
 
 # --- input ------------------------------------------------------------------
 
+# Show any error that was stored during the previous run (survives st.rerun).
+if "_chat_error" in st.session_state:
+    st.error(st.session_state.pop("_chat_error"))
+
 if _at_limit:
     st.warning("Demo session limit reached.")
 
@@ -276,16 +280,15 @@ if prompt:
     if _PUBLIC and is_at_limit(
         st.session_state.get("demo_turn_count", 0), public_max_turns()
     ):
-        st.error("Demo session limit reached.")
-        st.stop()
+        st.session_state["_chat_error"] = "Demo session limit reached."
+        st.rerun()
+
     # Increment on submission (counts the attempt, not the success).
     if _PUBLIC:
         st.session_state["demo_turn_count"] = (
             st.session_state.get("demo_turn_count", 0) + 1
         )
 
-    # A provider switch is exactly the moment the packet has to carry
-    # everything: the incoming model has no other route to what was decided.
     switching = engine.last_provider(conn, conversation_id) not in (None, choice)
     try:
         if _PUBLIC:
@@ -314,6 +317,10 @@ if prompt:
         result = engine.maybe_extract(conn, project_id, conversation_id, choice)
         if result:
             st.session_state["last_reuse_rate"] = result.reuse_rate
+        st.rerun()
     except providers.ProviderError as e:
-        st.error(str(e))
-    st.rerun()
+        st.session_state["_chat_error"] = str(e)
+        st.rerun()
+    except Exception as e:
+        st.session_state["_chat_error"] = f"Unexpected error: {type(e).__name__}: {e}"
+        st.rerun()

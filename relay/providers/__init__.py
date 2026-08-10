@@ -24,7 +24,16 @@ from .base import (
 REGISTRY: dict[str, type] = {}
 
 # Names allowed in RELAY_PUBLIC=true mode. No live API calls, no quota exposure.
+# Kept for the unauthenticated/offline mock path and its existing tests.
 _PUBLIC_ALLOWED: frozenset[str] = frozenset({"mock"})
+
+# Providers approved for the authenticated hosted public demo.
+# Requirements: cloud-hosted, no local daemon, credentials can be injected via
+# env vars on the server. Add a name here ONLY after deliberate review.
+# ollama: excluded — requires a local daemon; unavailable on hosted infra.
+# mock:   excluded — deterministic stub, would misrepresent the live demo.
+# claude: not included — not configured in the current hosted environment.
+_HOSTED_ALLOWED: frozenset[str] = frozenset({"gemini", "groq", "mistral", "openrouter"})
 
 
 def register(cls: type) -> type:
@@ -65,6 +74,35 @@ def public_available() -> list[str]:
     return [n for n in available() if n in _PUBLIC_ALLOWED]
 
 
+def public_live_registered() -> list[str]:
+    """Cloud providers approved for the authenticated hosted public demo.
+
+    Returns the approved subset of all registered providers regardless of
+    whether they are currently configured. The UI greys out unconfigured ones;
+    the allowlist itself does not change based on credentials.
+    """
+    return [n for n in registered() if n in _HOSTED_ALLOWED]
+
+
+def public_live_available() -> list[str]:
+    """Approved cloud providers that are currently configured and callable."""
+    return [n for n in available() if n in _HOSTED_ALLOWED]
+
+
+def assert_hosted_allowed(name: str) -> None:
+    """Defense-in-depth: raise ProviderError if name is not in the hosted allowlist.
+
+    Called immediately before engine.run_turn() in public mode so that a
+    corrupted or replayed session cannot invoke an off-list adapter even if
+    the UI-level filtering was bypassed.
+    """
+    if name not in _HOSTED_ALLOWED:
+        raise ProviderError(
+            f"provider {name!r} is not approved for the hosted public demo; "
+            f"allowed: {sorted(_HOSTED_ALLOWED)}"
+        )
+
+
 def get(name: str, **kwargs):
     """Instantiate an adapter by registered name."""
     try:
@@ -93,6 +131,9 @@ __all__ = [
     "available",
     "public_registered",
     "public_available",
+    "public_live_registered",
+    "public_live_available",
+    "assert_hosted_allowed",
     "get",
     "Provider",
     "ProviderError",

@@ -70,25 +70,27 @@ conversation_id = st.session_state.setdefault("conversation_id", default_convers
 with st.sidebar:
     st.header("Session")
 
-    all_names = providers.public_registered() if _PUBLIC else providers.registered()
-    ready = set(providers.public_available() if _PUBLIC else providers.available())
+    all_names = providers.public_live_registered() if _PUBLIC else providers.registered()
+    ready = set(providers.public_live_available() if _PUBLIC else providers.available())
     if not all_names:
         st.error("No adapters registered.")
+        st.stop()
+    if _PUBLIC and not ready:
+        st.error(
+            "No hosted providers are currently configured. "
+            "Contact the demo administrator."
+        )
         st.stop()
 
     def _label(name: str) -> str:
         return name if name in ready else f"{name} (no credentials)"
 
-    if _PUBLIC:
-        choice = all_names[0]
-        st.caption("Provider: Demo (offline)")
-    else:
-        choice = st.selectbox(
-            "Provider",
-            all_names,
-            index=next((i for i, n in enumerate(all_names) if n in ready), 0),
-            format_func=_label,
-        )
+    choice = st.selectbox(
+        "Provider",
+        all_names,
+        index=next((i for i, n in enumerate(all_names) if n in ready), 0),
+        format_func=_label,
+    )
     configured = choice in ready
     if not configured:
         st.warning(f"`{choice}` has no credentials configured. Set them in .env to enable it.")
@@ -207,7 +209,7 @@ st.caption(
 
 if _PUBLIC:
     st.info(
-        "**Demo mode** — offline provider, no API keys, isolated session per visitor.",
+        "**Demo mode** — live cloud providers, isolated session per visitor.",
         icon="🔬",
     )
     _msg_count = turns["n"] if turns else 0
@@ -260,16 +262,13 @@ if st.session_state.pop("force_extract", False):
     st.rerun()
 
 if prompt:
-    if _PUBLIC and choice not in providers.public_registered():
-        st.error("Public mode: only the demo provider is available.")
-        st.stop()
-
-    provider = engine.get_provider(choice)
-
     # A provider switch is exactly the moment the packet has to carry
     # everything: the incoming model has no other route to what was decided.
     switching = engine.last_provider(conn, conversation_id) not in (None, choice)
     try:
+        if _PUBLIC:
+            providers.assert_hosted_allowed(choice)
+        provider = engine.get_provider(choice)
         if switching:
             with st.spinner("Switching provider, consolidating memory..."):
                 before = engine.maybe_extract(

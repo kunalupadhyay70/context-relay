@@ -1,0 +1,42 @@
+# Render deployment manifest.
+# Non-secret config is committed here.
+# Secret env vars are marked sync: false — set their values manually in the
+# Render dashboard (Environment tab). Render will not overwrite them on redeploy.
+
+services:
+  - type: web
+    name: context-relay
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      # App behaviour — committed, not secret
+      - key: RELAY_PUBLIC
+        value: "true"
+      - key: RELAY_PUBLIC_MAX_TURNS
+        value: "20"
+
+      # Model selection — managed in the Render dashboard so deploys never clobber them
+      - key: GOOGLE_MODEL
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
+      - key: GROQ_MAX_OUTPUT
+        sync: false
+      - key: MISTRAL_MODEL
+        sync: false
+      - key: OPENROUTER_MODEL
+        sync: false
+
+      # Secrets — values are managed in the Render dashboard, never committed here
+      - key: RELAY_DEMO_PASSWORD
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false

@@ -66,6 +66,9 @@ project_id, default_conversation = db.get_or_create_default(conn)
 # still described the previous one.
 conversation_id = st.session_state.setdefault("conversation_id", default_conversation)
 
+# Resolved once here so both the sidebar and the chat handler can use it.
+_packet: Packet | None = st.session_state.get("last_packet")
+
 # --- sidebar ----------------------------------------------------------------
 
 with st.sidebar:
@@ -121,17 +124,48 @@ with st.sidebar:
         (conversation_id,),
     )
     if last:
-        st.metric("Last packet tokens", last["token_count"])
-        st.caption(f"strategy `{last['strategy']}` · built in {last['build_ms']} ms")
-        with st.expander("Last rendered packet"):
-            st.code(last["rendered_text"] or "(empty)", language="text")
+        with st.expander("Context Inspector", expanded=False):
+            _c1, _c2, _c3 = st.columns(3)
+            _c1.metric("Tokens", last["token_count"])
+            if _packet:
+                _c2.metric("Budget", _packet.budget)
+                _c3.metric(
+                    "Used",
+                    f"{_packet.token_count / _packet.budget:.0%}" if _packet.budget else "—",
+                )
+                if _packet.over_budget:
+                    st.warning(
+                        f"Over budget by {_packet.token_count - _packet.budget} tokens."
+                    )
+            st.caption(
+                f"strategy `{last['strategy']}` · "
+                f"built in {last['build_ms']} ms"
+            )
+            if _packet and _packet.section_tokens:
+                st.bar_chart(_packet.section_tokens)
 
-    if last and last["token_count"] > int(budget):
-        st.warning(
-            f"Last packet was {last['token_count']} tokens against a {int(budget)} budget. "
-            "`full_transcript` does not fit to budget by design; that is what the "
-            "later strategies are for."
-        )
+            st.markdown("**Memory in packet**")
+            _mem = store.active_items(conn, project_id)
+            _sel = _packet.selected_item_ids if _packet else set()
+            if _mem:
+                for _it in _mem:
+                    _tag = " · `[in packet]`" if _it.id in _sel else ""
+                    st.caption(f"`{_it.key}` · {_it.type}{_tag}  \n{_it.title}")
+            else:
+                st.caption("No active memory items.")
+
+            st.markdown("**Artifacts in packet**")
+            _arts = db.get_all_artifacts(conn, project_id)
+            _art_ids = _packet.artifact_ids if _packet else set()
+            if _arts:
+                for _a in _arts:
+                    _tag = " · `[in packet]`" if _a.id in _art_ids else ""
+                    st.caption(f"`{_a.path}` v{_a.version}{_tag}")
+            else:
+                st.caption("No artifacts.")
+
+            st.markdown("**Rendered context**")
+            st.code(last["rendered_text"] or "(empty)", language="text")
 
     st.divider()
     st.subheader("Memory")
@@ -212,44 +246,6 @@ _at_limit = _PUBLIC and is_at_limit(
 # --- transcript -------------------------------------------------------------
 
 st.title("Context Relay")
-st.caption(
-    "A context-management layer that extracts structured memory from conversation, "
-    "assembles it into a token-budgeted packet, and hands it to each LLM call — "
-    "so decisions survive a provider switch."
-)
-
-if _PUBLIC:
-    st.info(
-        "**Demo mode** — live cloud providers, isolated session per visitor.",
-        icon="🔬",
-    )
-    _msg_count = turns["n"] if turns else 0
-    with st.expander("Guided demo (60 seconds)", expanded=(_msg_count == 0)):
-        st.markdown("**Step 1 — Tell it something about a project:**")
-        st.code(
-            "My stack is PostgreSQL for the database, Redis for caching, and we deploy to AWS."
-        )
-        st.code("We chose React and TypeScript for the frontend.")
-        st.markdown("**Step 2 — Ask about what you told it:**")
-        st.code("What database are we using?")
-        st.caption(
-            "The demo provider searches the context packet for lines matching your question's "
-            "keywords and echoes the best match — proof that the packet is real."
-        )
-        st.markdown("**Step 3 — Open the Context Inspector** below the chat.")
-        st.caption(
-            "The Rendered Context tab shows every token passed to the provider. "
-            "Token count grows with each turn — that is the full_transcript strategy at work."
-        )
-        st.divider()
-        st.markdown("**Memory extraction** (sidebar → Memory section)")
-        st.caption(
-            "Fires automatically every 10 turns, or click **Extract now** in the sidebar. "
-            "The demo provider skips extraction (it requires a real LLM for JSON output). "
-            "With live credentials the Memory panel populates with keyed items — "
-            "DECISION, FACT, PREFERENCE — which are then included in every subsequent packet."
-        )
-        st.caption("Use **New conversation** (sidebar) to reset the session.")
 
 for row in db.get_messages(conn, conversation_id):
     msg = Message.from_row(row)
@@ -304,7 +300,7 @@ if prompt:
                 st.session_state["last_reuse_rate"] = before.reuse_rate
 
         with st.spinner("Thinking..."):
-            _reply, _packet, _usage = engine.run_turn(
+            _reply, _new_packet, _usage = engine.run_turn(
                 conn,
                 conversation_id,
                 provider,
@@ -313,7 +309,7 @@ if prompt:
                 budget=int(budget),
                 k=int(k),
             )
-            st.session_state["last_packet"] = _packet
+            st.session_state["last_packet"] = _new_packet
 
         result = engine.maybe_extract(conn, project_id, conversation_id, choice)
         if result:
@@ -321,65 +317,3 @@ if prompt:
     except providers.ProviderError as e:
         st.error(str(e))
     st.rerun()
-
-# --- inspector panel --------------------------------------------------------
-
-packet: Packet | None = st.session_state.get("last_packet")
-if packet:
-    st.divider()
-    st.subheader("Context Inspector")
-    tab_overview, tab_memory, tab_artifacts, tab_rendered = st.tabs(
-        ["Overview", "Memory", "Artifacts", "Rendered Context"]
-    )
-
-    with tab_overview:
-        col1, col2, col3 = st.columns(3)
-        col1.metric("Token count", packet.token_count)
-        col2.metric("Budget", packet.budget)
-        col3.metric(
-            "Budget used",
-            f"{packet.token_count / packet.budget:.0%}" if packet.budget else "—",
-        )
-        st.caption(
-            f"strategy `{packet.strategy}` · window {packet.window_size}/{packet.history_size} "
-            f"· built in {packet.build_ms} ms"
-        )
-        if packet.over_budget:
-            st.warning(f"Packet exceeds budget by {packet.token_count - packet.budget} tokens.")
-        if packet.section_tokens:
-            st.bar_chart(packet.section_tokens)
-
-    with tab_memory:
-        mem_items = store.active_items(conn, project_id)
-        if mem_items:
-            for it in mem_items:
-                hi = it.id in packet.selected_item_ids
-                prefix = "**[in packet]**" if hi else ""
-                st.markdown(
-                    f"{prefix} `{it.key}` · {it.type} · importance {it.importance}  \n"
-                    f"{it.title}"
-                )
-        else:
-            st.caption("No active memory items.")
-
-    with tab_artifacts:
-        arts = db.get_all_artifacts(conn, project_id)
-        if arts:
-            for a in arts:
-                in_packet = a.id in packet.artifact_ids
-                st.markdown(
-                    f"{'**[in packet]** ' if in_packet else ''}`{a.path}` "
-                    f"v{a.version} · focus={'on' if a.in_focus else 'off'}"
-                )
-        else:
-            st.caption("No artifacts.")
-
-    with tab_rendered:
-        st.caption(
-            "Canonical audit rendering of the system context and dialogue content "
-            "passed to the provider. The provider receives these as two separate "
-            "arguments: `system=packet.system` (context only, no dialogue) and "
-            "`turns=packet.turns` (structured role-tagged messages). "
-            "This view concatenates both for readability."
-        )
-        st.code(packet.rendered_text or "(empty)", language="text")

@@ -11,8 +11,8 @@ COPY relay/ relay/
 # leaks in.
 RUN pip install --no-cache-dir . && rm -rf /app/build
 
-# Public demo default: per-session in-memory DB, mock provider only.
-# Override with -e RELAY_PUBLIC=false to enable live providers locally.
+# Public demo default: per-session in-memory DB, hosted cloud providers only.
+# Set to false locally to also expose ollama and mock.
 ENV RELAY_PUBLIC=true
 
 EXPOSE 8501

@@ -81,6 +81,9 @@ def get(name: str, **kwargs):
 from . import anthropic_p  # noqa: E402,F401
 from . import google_p  # noqa: E402,F401
 from . import groq_p  # noqa: E402,F401
+from . import mistral_p  # noqa: E402,F401
+from . import ollama_p  # noqa: E402,F401
+from . import openrouter_p  # noqa: E402,F401
 from . import mock_p  # noqa: E402,F401
 
 __all__ = [

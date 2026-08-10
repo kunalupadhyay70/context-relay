@@ -55,12 +55,16 @@ with st.sidebar:
     def _label(name: str) -> str:
         return name if name in ready else f"{name} (no credentials)"
 
-    choice = st.selectbox(
-        "Provider",
-        all_names,
-        index=next((i for i, n in enumerate(all_names) if n in ready), 0),
-        format_func=_label,
-    )
+    if _PUBLIC:
+        choice = all_names[0]
+        st.caption("Provider: Demo (offline)")
+    else:
+        choice = st.selectbox(
+            "Provider",
+            all_names,
+            index=next((i for i, n in enumerate(all_names) if n in ready), 0),
+            format_func=_label,
+        )
     configured = choice in ready
     if not configured:
         st.warning(f"`{choice}` has no credentials configured. Set them in .env to enable it.")
@@ -171,6 +175,44 @@ with st.sidebar:
 # --- transcript -------------------------------------------------------------
 
 st.title("Context Relay")
+st.caption(
+    "A context-management layer that extracts structured memory from conversation, "
+    "assembles it into a token-budgeted packet, and hands it to each LLM call — "
+    "so decisions survive a provider switch."
+)
+
+if _PUBLIC:
+    st.info(
+        "**Demo mode** — offline provider, no API keys, isolated session per visitor.",
+        icon="🔬",
+    )
+    _msg_count = turns["n"] if turns else 0
+    with st.expander("Guided demo (60 seconds)", expanded=(_msg_count == 0)):
+        st.markdown("**Step 1 — Tell it something about a project:**")
+        st.code(
+            "My stack is PostgreSQL for the database, Redis for caching, and we deploy to AWS."
+        )
+        st.code("We chose React and TypeScript for the frontend.")
+        st.markdown("**Step 2 — Ask about what you told it:**")
+        st.code("What database are we using?")
+        st.caption(
+            "The demo provider searches the context packet for lines matching your question's "
+            "keywords and echoes the best match — proof that the packet is real."
+        )
+        st.markdown("**Step 3 — Open the Context Inspector** below the chat.")
+        st.caption(
+            "The Rendered Context tab shows every token passed to the provider. "
+            "Token count grows with each turn — that is the full_transcript strategy at work."
+        )
+        st.divider()
+        st.markdown("**Memory extraction** (sidebar → Memory section)")
+        st.caption(
+            "Fires automatically every 10 turns, or click **Extract now** in the sidebar. "
+            "The demo provider skips extraction (it requires a real LLM for JSON output). "
+            "With live credentials the Memory panel populates with keyed items — "
+            "DECISION, FACT, PREFERENCE — which are then included in every subsequent packet."
+        )
+        st.caption("Use **New conversation** (sidebar) to reset the session.")
 
 for row in db.get_messages(conn, conversation_id):
     msg = Message.from_row(row)

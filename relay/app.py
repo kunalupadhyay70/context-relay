@@ -14,6 +14,7 @@ import streamlit as st
 
 from relay import db, engine, providers
 from relay.auth import check_password, gate_configured
+from relay.limits import is_at_limit, public_max_turns
 from relay.context import builder
 from relay.memory import store
 from relay.models import Message, Packet
@@ -109,6 +110,10 @@ with st.sidebar:
         (conversation_id,),
     )
     st.metric("Messages stored", turns["n"] if turns else 0)
+    if _PUBLIC:
+        _tc = st.session_state.get("demo_turn_count", 0)
+        _mx = public_max_turns()
+        st.metric("Demo turns", f"{_tc}/{_mx}")
 
     last = db.query_one(
         conn,
@@ -198,6 +203,12 @@ with st.sidebar:
             st.success(f"Saved `{art_path.strip()}`")
             st.rerun()
 
+# --- turn limit state (computed once per render, before any widget) ---------
+
+_at_limit = _PUBLIC and is_at_limit(
+    st.session_state.get("demo_turn_count", 0), public_max_turns()
+)
+
 # --- transcript -------------------------------------------------------------
 
 st.title("Context Relay")
@@ -249,9 +260,12 @@ for row in db.get_messages(conn, conversation_id):
 
 # --- input ------------------------------------------------------------------
 
+if _at_limit:
+    st.warning("Demo session limit reached.")
+
 prompt = st.chat_input(
     "Message" if configured else f"Configure {choice} to send messages",
-    disabled=not configured,
+    disabled=(not configured) or _at_limit,
 )
 
 if st.session_state.pop("force_extract", False):
@@ -262,6 +276,18 @@ if st.session_state.pop("force_extract", False):
     st.rerun()
 
 if prompt:
+    # Hard limit check — must run before any provider or extraction call.
+    if _PUBLIC and is_at_limit(
+        st.session_state.get("demo_turn_count", 0), public_max_turns()
+    ):
+        st.error("Demo session limit reached.")
+        st.stop()
+    # Increment on submission (counts the attempt, not the success).
+    if _PUBLIC:
+        st.session_state["demo_turn_count"] = (
+            st.session_state.get("demo_turn_count", 0) + 1
+        )
+
     # A provider switch is exactly the moment the packet has to carry
     # everything: the incoming model has no other route to what was decided.
     switching = engine.last_provider(conn, conversation_id) not in (None, choice)

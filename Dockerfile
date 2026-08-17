@@ -6,9 +6,8 @@ WORKDIR /app
 COPY pyproject.toml .
 COPY relay/ relay/
 
-# Install declared dependencies only. pyproject.toml lists exactly four:
-# anthropic, google-genai, streamlit, pyyaml. Nothing from the local venv
-# leaks in.
+# Install only the dependencies declared in pyproject.toml. Nothing from the
+# local virtual environment leaks into the image.
 RUN pip install --no-cache-dir . && rm -rf /app/build
 
 # Public demo default: per-session in-memory DB, hosted cloud providers only.
